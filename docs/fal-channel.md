@@ -1,6 +1,11 @@
 # fal and OpenRouter configuration
 
-Create an API key for each provider. Copy `.env.example` to `.env`, enter your own keys, and load them in your shell:
+Create an API key for each provider. Two empty-value templates ship with the repository; neither contains real keys.
+
+| File | Role |
+| --- | --- |
+| `.env.example` | The active setup path: copy to `.env`, fill in your keys, and load them into the shell. |
+| `.api_keys.example.json` | A format reference with the `fal` and `openrouter` key names, kept for users who prefer a JSON key file. |
 
 ```sh
 cp .env.example .env
@@ -9,7 +14,15 @@ set -a; source .env; set +a
 python -m pip install -r requirements.txt
 ```
 
-The application does not load `.env` automatically. Keep keys private; each user supplies their own keys. Local media is uploaded to that user's fal storage. Existing external URLs and data URIs are passed through. File URL access and expiration must allow the model provider to fetch the media; fal URLs may be accessible to anyone with the link.
+Credentials are read **only** from the environment variables `FAL_KEY` and `OPENROUTER_API_KEY`, declared as `api_key_env` in `config/models.json` and consumed by `credential()` in `models/types.py`. The application does not load `.env` automatically, does not read `.api_keys.json`, and offers no `--api-key-file` option. Copying `.api_keys.example.json` to `.api_keys.json` therefore has no effect on a run; that template documents the legacy key-file shape only.
+
+Keep keys private; each user supplies their own keys, and never commit `.env` or `.api_keys.json`. Some checkouts ship a `.gitignore` that excludes both; the published repository does not, so register them locally before creating key files, and avoid a blind `git add -A`:
+
+```sh
+printf '.env\n.api_keys.json\n' >> .git/info/exclude
+```
+
+Local media is uploaded to that user's fal storage. Existing external URLs and data URIs are passed through. File URL access and expiration must allow the model provider to fetch the media; fal URLs may be accessible to anyone with the link.
 
 | Purpose | Configured model | Channel |
 | --- | --- | --- |

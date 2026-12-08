@@ -1,0 +1,649 @@
+{
+  "workflows.vol.builder": {
+    "Entity": [
+      "vol.program",
+      "Entity"
+    ],
+    "follow": [
+      "vol.program",
+      "follow"
+    ],
+    "build_namespace": [
+      "vol.program",
+      "build_namespace"
+    ],
+    "cut": [
+      "vol.program",
+      "cut"
+    ],
+    "Scene": [
+      "vol.program",
+      "Scene"
+    ],
+    "Follow": [
+      "vol.program",
+      "Follow"
+    ],
+    "Shot": [
+      "vol.program",
+      "Shot"
+    ],
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "Cut": [
+      "vol.program",
+      "Cut"
+    ],
+    "load_program": [
+      "vol.program",
+      "load_program"
+    ]
+  },
+  "workflows.vol.errors": {
+    "CompileError": [
+      "vol.program",
+      "CompileError"
+    ]
+  },
+  "workflows.vol.compiler": {
+    "Entity": [
+      "vol.program",
+      "Entity"
+    ],
+    "Scene": [
+      "vol.program",
+      "Scene"
+    ],
+    "Follow": [
+      "vol.program",
+      "Follow"
+    ],
+    "Shot": [
+      "vol.program",
+      "Shot"
+    ],
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "CompileError": [
+      "vol.program",
+      "CompileError"
+    ],
+    "Cut": [
+      "vol.program",
+      "Cut"
+    ]
+  },
+  "workflows.vol.narrative": {
+    "CompileError": [
+      "vol.program",
+      "CompileError"
+    ],
+    "Take": [
+      "tools.authoring.photography",
+      "Take"
+    ],
+    "Beat": [
+      "vol.program",
+      "Beat"
+    ]
+  },
+  "workflows.vol.vol_program": {
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "CompileError": [
+      "vol.program",
+      "CompileError"
+    ]
+  },
+  "workflows.vol.grounder": {
+    "Entity": [
+      "vol.program",
+      "Entity"
+    ],
+    "Scene": [
+      "vol.program",
+      "Scene"
+    ],
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "CompileError": [
+      "vol.program",
+      "CompileError"
+    ]
+  },
+  "workflows.vol.writer": {
+    "Entity": [
+      "vol.program",
+      "Entity"
+    ],
+    "Scene": [
+      "vol.program",
+      "Scene"
+    ],
+    "Follow": [
+      "vol.program",
+      "Follow"
+    ],
+    "Shot": [
+      "vol.program",
+      "Shot"
+    ],
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "CompileError": [
+      "vol.program",
+      "CompileError"
+    ],
+    "Cut": [
+      "vol.program",
+      "Cut"
+    ]
+  },
+  "workflows.vol.previs_python": {
+    "InteractionBudgetExhausted": [
+      "tools.blender.execution",
+      "InteractionBudgetExhausted"
+    ],
+    "ShotExecutionError": [
+      "tools.blender.execution",
+      "ShotExecutionError"
+    ]
+  },
+  "workflows.vol.critic": {
+    "Scene": [
+      "vol.program",
+      "Scene"
+    ],
+    "MemoryBank": [
+      "tools.memory.tool",
+      "MemoryBank"
+    ],
+    "Shot": [
+      "vol.program",
+      "Shot"
+    ],
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "CriticContext": [
+      "tools.review.tool",
+      "CriticContext"
+    ],
+    "CriticConfig": [
+      "tools.review.tool",
+      "CriticConfig"
+    ],
+    "CriticReport": [
+      "tools.review.tool",
+      "CriticReport"
+    ]
+  },
+  "workflows.vol.critic_motion": {
+    "MotionEvidenceError": [
+      "tools.review.evidence",
+      "MotionEvidenceError"
+    ]
+  },
+  "workflows.vol.tool_gen": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ],
+    "VideoDelivery": [
+      "tools.registry",
+      "VideoDelivery"
+    ]
+  },
+  "workflows.vol.tool_previs": {
+    "VideoDelivery": [
+      "tools.registry",
+      "VideoDelivery"
+    ],
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ]
+  },
+  "workflows.vol.tool_previs_fallback": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ],
+    "FirstFrameRejected": [
+      "tools.blender.delivery",
+      "FirstFrameRejected"
+    ]
+  },
+  "workflows.vol.previs_initial_frame": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ],
+    "FirstFrameRejected": [
+      "tools.blender.delivery",
+      "FirstFrameRejected"
+    ]
+  },
+  "workflows.vol.style_tools": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ]
+  },
+  "workflows.vol.style_review": {
+    "DirectorEvidenceRequired": [
+      "tools.director.maintenance",
+      "DirectorEvidenceRequired"
+    ],
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ]
+  },
+  "workflows.vol.style_runtime": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ]
+  },
+  "workflows.vol._llm": {
+    "default_vlm": [
+      "models.runtime",
+      "default_vlm"
+    ],
+    "default_llm": [
+      "models.runtime",
+      "default_llm"
+    ]
+  },
+  "workflows.vol.tools": {
+    "VideoDelivery": [
+      "tools.registry",
+      "VideoDelivery"
+    ],
+    "ToolSpec": [
+      "tools.registry",
+      "ToolSpec"
+    ],
+    "GroundResult": [
+      "tools.registry",
+      "GroundResult"
+    ],
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ],
+    "VolProgramResult": [
+      "tools.registry",
+      "VolProgramResult"
+    ]
+  },
+  "workflows.vol.tool_ext": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ]
+  },
+  "workflows.vol.artifact_store": {
+    "ArtifactRecord": [
+      "vol.artifacts",
+      "ArtifactRecord"
+    ],
+    "ArtifactStore": [
+      "vol.artifacts",
+      "ArtifactStore"
+    ]
+  },
+  "workflows.vol.run_boundary": {
+    "WhiteboxDraftReady": [
+      "vol.context",
+      "WhiteboxDraftReady"
+    ],
+    "WhiteboxReady": [
+      "vol.context",
+      "WhiteboxReady"
+    ],
+    "FirstFramePromptReady": [
+      "vol.context",
+      "FirstFramePromptReady"
+    ],
+    "FirstFrameReady": [
+      "vol.context",
+      "FirstFrameReady"
+    ]
+  },
+  "workflows.vol.memory": {
+    "MemoryBank": [
+      "tools.memory.tool",
+      "MemoryBank"
+    ],
+    "MemoryEntry": [
+      "tools.memory.tool",
+      "MemoryEntry"
+    ]
+  },
+  "workflows.vol.paid_submissions": {
+    "VideoBudgetExhausted": [
+      "models.jobs",
+      "VideoBudgetExhausted"
+    ],
+    "PaidSubmissionRejected": [
+      "models.jobs",
+      "PaidSubmissionRejected"
+    ],
+    "UnknownPaidOutcome": [
+      "models.jobs",
+      "UnknownPaidOutcome"
+    ]
+  },
+  "workflows.vol.harness": {
+    "CompileError": [
+      "vol.program",
+      "CompileError"
+    ]
+  },
+  "workflows.vol.workflow": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ],
+    "Film": [
+      "vol.program",
+      "Film"
+    ]
+  },
+  "workflows.vol.orchestrator": {
+    "Follow": [
+      "vol.program",
+      "Follow"
+    ],
+    "VideoDelivery": [
+      "tools.registry",
+      "VideoDelivery"
+    ],
+    "Shot": [
+      "vol.program",
+      "Shot"
+    ],
+    "Cut": [
+      "vol.program",
+      "Cut"
+    ],
+    "Orchestrator": [
+      "workflows.vol.orchestrator",
+      "Orchestrator"
+    ],
+    "Entity": [
+      "vol.program",
+      "Entity"
+    ],
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ],
+    "Scene": [
+      "vol.program",
+      "Scene"
+    ],
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "FilmState": [
+      "workflows.vol.state",
+      "FilmState"
+    ],
+    "ArtifactStore": [
+      "vol.artifacts",
+      "ArtifactStore"
+    ]
+  },
+  "workflows.vol.runner": {
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "RunLog": [
+      "workflows.vol.state",
+      "RunLog"
+    ],
+    "Follow": [
+      "vol.program",
+      "Follow"
+    ],
+    "Shot": [
+      "vol.program",
+      "Shot"
+    ]
+  },
+  "workflows.vol.resolver": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ]
+  },
+  "tools.vol.runtime.paid_submissions": {
+    "VideoBudgetExhausted": [
+      "models.jobs",
+      "VideoBudgetExhausted"
+    ],
+    "UnknownPaidOutcome": [
+      "models.jobs",
+      "UnknownPaidOutcome"
+    ],
+    "PaidSubmissionRejected": [
+      "models.jobs",
+      "PaidSubmissionRejected"
+    ]
+  },
+  "tools.vol.transport.images": {
+    "ImageProviderCapabilityUnverified": [
+      "models.images",
+      "ImageProviderCapabilityUnverified"
+    ]
+  },
+  "tools.vol.transport.facade": {
+    "ProviderAPI": [
+      "models.compat",
+      "ProviderAPI"
+    ]
+  },
+  "tools.vol.director.maintenance": {
+    "DirectorEvidenceRequired": [
+      "tools.director.maintenance",
+      "DirectorEvidenceRequired"
+    ]
+  },
+  "tools.vol.review.critic": {
+    "CriticConfig": [
+      "tools.review.tool",
+      "CriticConfig"
+    ],
+    "CriticContext": [
+      "tools.review.tool",
+      "CriticContext"
+    ],
+    "CriticReport": [
+      "tools.review.tool",
+      "CriticReport"
+    ]
+  },
+  "tools.vol.review.critic_motion": {
+    "MotionEvidenceError": [
+      "tools.review.evidence",
+      "MotionEvidenceError"
+    ]
+  },
+  "tools.vol.video.previs_source": {
+    "InteractionBudgetExhausted": [
+      "tools.blender.execution",
+      "InteractionBudgetExhausted"
+    ],
+    "ShotExecutionError": [
+      "tools.blender.execution",
+      "ShotExecutionError"
+    ]
+  },
+  "tools.vol.video.fallback": {
+    "FirstFrameRejected": [
+      "tools.blender.delivery",
+      "FirstFrameRejected"
+    ]
+  },
+  "tools.vol.runtime.memory": {
+    "MemoryEntry": [
+      "tools.memory.tool",
+      "MemoryEntry"
+    ],
+    "MemoryBank": [
+      "tools.memory.tool",
+      "MemoryBank"
+    ]
+  },
+  "tools.vol.production.task_graph": {},
+  "tools.vol.production.review_cycle": {},
+  "tools.vol.production.task_state": {
+    "FilmState": [
+      "workflows.vol.state",
+      "FilmState"
+    ]
+  },
+  "tools.vol.production.scheduler": {
+    "Orchestrator": [
+      "workflows.vol.orchestrator",
+      "Orchestrator"
+    ]
+  },
+  "tools.vol.authoring.model": {
+    "Beat": [
+      "vol.program",
+      "Beat"
+    ],
+    "Take": [
+      "vol.program",
+      "Take"
+    ],
+    "Follow": [
+      "vol.program",
+      "Follow"
+    ],
+    "Cut": [
+      "vol.program",
+      "Cut"
+    ],
+    "Entity": [
+      "vol.program",
+      "Entity"
+    ],
+    "Shot": [
+      "vol.program",
+      "Shot"
+    ],
+    "Scene": [
+      "vol.program",
+      "Scene"
+    ],
+    "Film": [
+      "vol.program",
+      "Film"
+    ],
+    "CompileError": [
+      "vol.program",
+      "CompileError"
+    ]
+  },
+  "tools.vol.runtime.artifact_store": {
+    "ArtifactRecord": [
+      "vol.artifacts",
+      "ArtifactRecord"
+    ],
+    "ArtifactStore": [
+      "vol.artifacts",
+      "ArtifactStore"
+    ]
+  },
+  "tools.vol.runtime.run_boundary": {
+    "FirstFramePromptReady": [
+      "vol.context",
+      "FirstFramePromptReady"
+    ],
+    "FirstFrameReady": [
+      "vol.context",
+      "FirstFrameReady"
+    ],
+    "WhiteboxReady": [
+      "vol.context",
+      "WhiteboxReady"
+    ],
+    "WhiteboxDraftReady": [
+      "vol.context",
+      "WhiteboxDraftReady"
+    ]
+  },
+  "tools.vol.runtime.host": {
+    "ToolContext": [
+      "tools.registry",
+      "ToolContext"
+    ],
+    "GroundResult": [
+      "tools.registry",
+      "GroundResult"
+    ],
+    "VideoDelivery": [
+      "tools.registry",
+      "VideoDelivery"
+    ],
+    "VolProgramResult": [
+      "tools.registry",
+      "VolProgramResult"
+    ],
+    "ToolSpec": [
+      "tools.registry",
+      "ToolSpec"
+    ],
+    "DeferredResult": [
+      "tools.registry",
+      "DeferredResult"
+    ],
+    "SavedExecution": [
+      "tools.registry",
+      "SavedExecution"
+    ]
+  },
+  "tools.vol.compat": {
+    "LegacyModule": [
+      "vol.compat",
+      "LegacyModule"
+    ],
+    "LegacyImports": [
+      "vol.compat",
+      "LegacyImports"
+    ]
+  },
+  "tools.vol.production.renderer": {
+    "RunLog": [
+      "workflows.vol.state",
+      "RunLog"
+    ]
+  },
+  "workflows.vol": {},
+  "tools.vol": {},
+  "tools.vol.runtime": {},
+  "tools.vol.transport": {},
+  "tools.vol.director": {},
+  "tools.vol.review": {},
+  "tools.vol.video": {},
+  "tools.vol.production": {},
+  "tools.vol.authoring": {}
+}

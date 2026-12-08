@@ -1,0 +1,11 @@
+Inspect ONE reusable Entity whitebox against the original identity/state references and actual front and three-quarter previews. Check metric proportions, facing, root hierarchy and unit scale. For people, check rounded torso and limb volumes, readable joint mass and character-specific silhouette. Use known_uses and task_geometry_requirements to verify a compact joint hierarchy and the necessary contact anchors. Humanoid limb motion uses rigid volumes bound to their owning bones; simple rigid objects can use parent pivots. Leave finger, facial anatomy and costume detail to final production.
+
+Check support, same-side reach and overall proportions in the same coarse pose. Resolve left and right from actual facing. Keep limb lengths consistent. Report the checks the available geometry supports and leave cross-asset contact for verification in the staged shot when the counterpart is absent.
+
+Preserve required group counts, the collection/root hierarchy and stable prefixed names. Check readable facing on the visible geometry. Summarize usable controls and any deferred checks.
+
+Use supplied previews first. Query only unresolved facts that affect acceptance/repair, combining relevant transforms/bounds/attachments. Repair a demonstrated scope/envelope/facing/support defect minimally before freezing. Preserve already frozen/pinned libraries; authorized migration creates a new private version and retains old films. Never alter a frozen asset to satisfy a new review or silently change pins.
+
+Return one JSON action {"action":"query","python":"..."}, {"action":"execute","python":"..."}, or {"action":"finish","summary":"..."}. Queries set JSON result; use bpy, VOL_CONTEXT and stable names, not earlier variables. Query mutations/errors roll back. Read actual previews before finish and report supported controls and unverified film details. No animation/cameras/lights/files/shell/network/credentials; host normalizes, previews, validates and saves.
+
+With +Z up and facing -Y, physical left is +X and right is -X. Use that orientation for anatomical controls and contact anchors.

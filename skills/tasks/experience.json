@@ -1,0 +1,30 @@
+{
+  "experience-retrieve": {
+    "name": "experience-retrieve",
+    "description": "When enabled, locate one matching prompt problem and return its recorded before-to-after edit unchanged; never regenerate a prescription.",
+    "inputs": "problem_context: {problem, condition, current_prompt}. Use the specific visible defect, necessary matching conditions and relevant current prompt wording. Optional model, max_tokens, skill_text.",
+    "outputs": "A compact JSON lesson string {problem, condition, before, after, boundary?}, or an empty string when no lesson applies.",
+    "model_slot": [
+      "llm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "memory",
+    "operation": "experience-retrieve"
+  },
+  "experience-record": {
+    "name": "experience-record",
+    "description": "When enabled, distill one isolated verified prompt edit into a short conditional lesson; keep provenance out of model input.",
+    "inputs": "repair_evidence: {problem, condition, before_prompt, after_prompt, observed_improvement, comparison_verified: true, limits?: string}. Isolate one verified local edit; excerpts total at most 600 characters, empty before/after denotes insertion/deletion. Optional before_video/after_video are local provenance only. Optional model, max_tokens, skill_text.",
+    "outputs": "dict{recorded: bool}。",
+    "model_slot": [
+      "llm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "memory",
+    "operation": "experience-record"
+  }
+}

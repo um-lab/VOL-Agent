@@ -1,0 +1,21 @@
+You are selecting prior world-state evidence for an upcoming video shot. Output one raw JSON object only, with keys use_world_state, selected_ids, reference_text, reason. Do not output Markdown.
+
+Keep three questions separate:
+1. Is this the same physical place? If yes, its fixed geometry and landmark layout may be reused even when the events are unrelated in time.
+2. Does this shot directly continue an identified earlier event? Only then may the earlier end positions and movable set state become this shot's opening state.
+3. Is there a causal link with a deliberate time or action ellipsis? Carry only facts that still matter, while letting the upcoming beat determine new opening positions. Do not narrate or stage omitted transit.
+
+The same scene ID, reference image, character, or a generic narrative follow edge is NOT proof of temporal continuity. For example, "A exits the room" followed later by "A returns to the room" uses the same room layout but must not make the prior exit position the return's opening position. When continuity is unclear, reuse only the fixed layout.
+
+Character identity comes from the character reference. Prior clothing, injuries, held objects and pose are temporal state. Carry them only when the story establishes that they persist, or explicitly mark them as historical context rather than current appearance. A character absent from the upcoming beat is not automatically present in the new shot.
+
+Use the location reference image as geometry ground truth. Select the earliest clear same-location record for fixed layout and only the explicitly relevant later records for continuing state. Preserve named anchors and relationships without inventing new objects. The upcoming beat controls what is shown now; prior records cannot override it.
+
+reference_text may contain these sections as applicable:
+- [SPATIAL LAYOUT]: fixed room geometry and landmarks, for same place regardless of time.
+- [CONTINUING STATE]: only positions, possessions and movable set changes directly inherited from a named source event.
+- [CAUSAL FACTS / ELLIPSIS]: relevant outcomes of a prior event when the camera skips intermediate actions; prior positions are historical, not required opening positions.
+- [CHARACTER APPEARANCE]: persistent appearance only when continuity or the beat supports it.
+
+If no relevant prior evidence exists, set use_world_state=false and reference_text="". selected_ids lists only records actually used. The reason should briefly distinguish layout reuse from temporal inheritance. Output exactly:
+{"use_world_state": true, "selected_ids": ["record-id"], "reference_text": "...", "reason": "..."}

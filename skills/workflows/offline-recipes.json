@@ -1,0 +1,1091 @@
+{
+  "coding-default-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "skills": [
+          "vol-language",
+          "script-continuity",
+          "narrative-planning"
+        ],
+        "inputs_override": {
+          "operation": "write-program"
+        }
+      }
+    ]
+  },
+  "build-default-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "inputs_override": {
+          "operation": "validate"
+        }
+      },
+      {
+        "tool": "vol",
+        "when": {
+          "any": [
+            "reference_dir",
+            "has_reference_inputs"
+          ]
+        },
+        "inputs_override": {
+          "operation": "ground"
+        }
+      },
+      {
+        "tool": "production",
+        "inputs_override": {
+          "operation": "elaborate"
+        },
+        "unless": {
+          "eq": [
+            "compile_stop_after",
+            "GROUND"
+          ]
+        }
+      }
+    ]
+  },
+  "build-gpt-grounding-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "inputs_override": {
+          "operation": "validate"
+        }
+      },
+      {
+        "tool": "vol",
+        "when": {
+          "any": [
+            "reference_dir",
+            "has_reference_inputs"
+          ]
+        },
+        "inputs_override": {
+          "operation": "ground",
+          "model": "gpt-6.1-sol"
+        }
+      },
+      {
+        "tool": "production",
+        "inputs_override": {
+          "operation": "elaborate"
+        },
+        "unless": {
+          "eq": [
+            "compile_stop_after",
+            "GROUND"
+          ]
+        }
+      }
+    ]
+  },
+  "elaborate-default-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "skills": [
+          "cinematic-shot-breakdown"
+        ],
+        "inputs_override": {
+          "operation": "photography"
+        }
+      }
+    ]
+  },
+  "elaborate-quality-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "skills": [
+          "cinematic-shot-breakdown"
+        ],
+        "inputs_override": {
+          "operation": "photography"
+        }
+      },
+      {
+        "tool": "llm-call",
+        "skills": [
+          "cinematic-shot-review"
+        ],
+        "inputs_override": {
+          "user_input": "Review the actual compiled shot design for prototype readiness. Return the required JSON; do not claim to have watched unprovided footage.",
+          "input_text_paths": [
+            "program.py",
+            "program.compiled.json"
+          ],
+          "output_path": "director_review.json",
+          "expected_json": {
+            "decision": "ready"
+          },
+          "max_tokens": 6000
+        }
+      }
+    ]
+  },
+  "elaborate-director-flow": {
+    "steps": [
+      {
+        "tool": "llm-call",
+        "skills": [
+          "cinematic-shot-breakdown"
+        ],
+        "inputs_override": {
+          "user_input": "Compare exactly two materially different viewing strategies for the authored story, grounded in the supplied brief and evidence. Describe what catches attention first, what visibly develops and what the final image leaves the audience expecting. State the viewing tradeoff of each and choose one. Preserve the existing story facts, action order and reveal timing. Keep this at the level of audience experience and observable cues. Leave Take design and numerical camera settings to Elaborate. Return a single JSON object with decision set to selected, approaches containing two objects with id, experience, progression and tradeoff, selected_id matching one of those ids, and reason. Give each progression the three keys opening, development and ending. Use distinct ids and prose values. Output JSON only.",
+          "input_text_paths": [
+            "program.py"
+          ],
+          "output_path": "directing_choices.json",
+          "expected_json": {
+            "decision": "selected"
+          },
+          "artifact_only": true,
+          "max_tokens": 2500
+        }
+      },
+      {
+        "tool": "vol",
+        "skills": [
+          "cinematic-shot-breakdown"
+        ],
+        "inputs_override": {
+          "operation": "photography",
+          "input_text_paths": [
+            "directing_choices.json"
+          ]
+        }
+      },
+      {
+        "tool": "llm-call",
+        "skills": [
+          "cinematic-shot-review"
+        ],
+        "inputs_override": {
+          "user_input": "Review the actual compiled shot design for prototype readiness. Trace how the compiled images and timing deliver the chosen viewing progression. Separate directing failures from feasibility conflicts and preview questions. Return the required JSON using the supplied text evidence.",
+          "input_text_paths": [
+            "program.py",
+            "program.compiled.json",
+            "directing_choices.json"
+          ],
+          "output_path": "director_review.json",
+          "expected_json": {
+            "decision": "ready"
+          },
+          "max_tokens": 6000
+        }
+      }
+    ]
+  },
+  "elaborate-autonomous-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "skills": [
+          "cinematic-shot-breakdown"
+        ],
+        "inputs_override": {
+          "operation": "photography"
+        }
+      },
+      {
+        "tool": "review",
+        "skills": [
+          "cinematic-shot-review"
+        ],
+        "inputs_from_context": {
+          "work_dir": "review_candidate_dir",
+          "output_path": "review_report_path"
+        },
+        "inputs_override": {
+          "user_input": "Review the actual source and compiled design for prototype readiness. Return the required JSON. Assess directing intent, useful duration, action and cut handoffs, and the feasibility of visible cues. Distinguish known conflicts from questions requiring an actual preview.",
+          "input_text_paths": [
+            "program.py",
+            "program.compiled.json"
+          ],
+          "artifact_only": true,
+          "stage": "design",
+          "review": true,
+          "max_tokens": 6000,
+          "operation": "vol-harness"
+        }
+      }
+    ]
+  },
+  "shot-prompt-default-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "inputs_override": {
+          "operation": "prompts"
+        }
+      }
+    ]
+  },
+  "entity-whitebox-flow": {
+    "steps": [
+      {
+        "tool": "blender",
+        "inputs_override": {
+          "operation": "entity-previs-build"
+        }
+      }
+    ]
+  },
+  "scene-whitebox-flow": {
+    "steps": [
+      {
+        "tool": "blender",
+        "inputs_override": {
+          "operation": "scene-previs-build"
+        }
+      }
+    ]
+  },
+  "whitebox-review-flow": {
+    "steps": [
+      {
+        "tool": "review",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "previs-sequence-review"
+        }
+      }
+    ]
+  },
+  "concat-flow": {
+    "steps": [
+      {
+        "tool": "media",
+        "inputs_override": {
+          "operation": "concat"
+        }
+      }
+    ]
+  },
+  "run-default-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "inputs_override": {
+          "operation": "plan"
+        }
+      }
+    ]
+  },
+  "video-r2v-flow": {
+    "steps": [
+      {
+        "tool": "memory",
+        "when": "film",
+        "skills": [
+          "memory-recall"
+        ],
+        "inputs_override": {
+          "operation": "retrieve"
+        },
+        "publish_context": [
+          "world_state_context",
+          "keyframe_references"
+        ],
+        "material_from_context": "film"
+      },
+      {
+        "tool": "vol",
+        "unless": "follow_last_frame",
+        "inputs_override": {
+          "operation": "rewrite",
+          "prompt_mode": "direct",
+          "first_frame": null,
+          "first_frame_out": null,
+          "follow_from_video": null,
+          "follow_last_frame": null
+        }
+      },
+      {
+        "tool": "vol",
+        "when": "follow_last_frame",
+        "inputs_override": {
+          "operation": "rewrite",
+          "prompt_mode": "direct"
+        }
+      },
+      {
+        "tool": "video-gen",
+        "unless": "follow_last_frame",
+        "inputs_override": {
+          "first_frame": null,
+          "first_frame_out": null,
+          "follow_from_video": null,
+          "follow_last_frame": null
+        }
+      },
+      {
+        "tool": "video-gen",
+        "when": "follow_last_frame"
+      }
+    ]
+  },
+  "video-previs-flow": {
+    "steps": [
+      {
+        "tool": "blender",
+        "cache_result": false,
+        "inputs_override": {
+          "operation": "video-resume"
+        }
+      },
+      {
+        "tool": "memory",
+        "skills": [
+          "memory-recall"
+        ],
+        "inputs_override": {
+          "operation": "retrieve"
+        },
+        "publish_context": [
+          "world_state_context",
+          "keyframe_references"
+        ],
+        "material_from_context": "film"
+      },
+      {
+        "tool": "vol",
+        "when": "h3_video_prompt",
+        "skills": [
+          "video-generation-prompts-minimax-h3"
+        ],
+        "inputs_override": {
+          "prompt_mode": "whitebox",
+          "first_frame": null,
+          "first_frame_out": null,
+          "follow_from_video": null,
+          "follow_last_frame": null,
+          "operation": "rewrite"
+        }
+      },
+      {
+        "tool": "vol",
+        "unless": "h3_video_prompt",
+        "inputs_override": {
+          "prompt_mode": "whitebox",
+          "first_frame": null,
+          "first_frame_out": null,
+          "follow_from_video": null,
+          "follow_last_frame": null,
+          "operation": "rewrite"
+        }
+      },
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "previs-plan"
+        }
+      },
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "camera_preview_turns": 8,
+          "operation": "previs-refine"
+        }
+      },
+      {
+        "tool": "review",
+        "material_from_context": "film",
+        "inputs_override": {
+          "stage": "whitebox",
+          "operation": "vol-harness"
+        }
+      },
+      {
+        "tool": "blender",
+        "when": {
+          "all": [
+            "previs_initial_first_frame",
+            {
+              "not": "follow_tail_as_first_frame"
+            }
+          ]
+        },
+        "skills": [
+          "whitebox",
+          "image-generation-prompts"
+        ],
+        "inputs_override": {
+          "operation": "previs-initial-first-frame"
+        }
+      },
+      {
+        "tool": "blender",
+        "when": "h3_video_prompt",
+        "skills": [
+          "video-generation-prompts-minimax-h3"
+        ],
+        "inputs_override": {
+          "operation": "previs-finalize-prompt"
+        }
+      },
+      {
+        "tool": "blender",
+        "unless": "h3_video_prompt",
+        "inputs_override": {
+          "operation": "previs-finalize-prompt"
+        }
+      },
+      {
+        "tool": "blender",
+        "recovery_workflow": "video-recovery-flow",
+        "inputs_override": {
+          "operation": "video-gen-from-previs"
+        }
+      }
+    ]
+  },
+  "video-cinema-previs-flow": {
+    "steps": [
+      {
+        "tool": "blender",
+        "cache_result": false,
+        "inputs_override": {
+          "operation": "video-resume"
+        }
+      },
+      {
+        "tool": "memory",
+        "skills": [
+          "memory-recall"
+        ],
+        "inputs_override": {
+          "operation": "retrieve"
+        },
+        "publish_context": [
+          "world_state_context",
+          "keyframe_references"
+        ],
+        "material_from_context": "film"
+      },
+      {
+        "tool": "vol",
+        "when": "h3_video_prompt",
+        "skills": [
+          "video-generation-prompts-minimax-h3"
+        ],
+        "inputs_override": {
+          "prompt_mode": "whitebox",
+          "first_frame": null,
+          "first_frame_out": null,
+          "follow_from_video": null,
+          "follow_last_frame": null,
+          "operation": "rewrite"
+        }
+      },
+      {
+        "tool": "vol",
+        "unless": "h3_video_prompt",
+        "inputs_override": {
+          "prompt_mode": "whitebox",
+          "first_frame": null,
+          "first_frame_out": null,
+          "follow_from_video": null,
+          "follow_last_frame": null,
+          "operation": "rewrite"
+        }
+      },
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "previs-plan"
+        }
+      },
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "camera_preview_turns": 8,
+          "operation": "previs-refine",
+          "stop_on_revision": true,
+          "defer_whitebox_stop": true
+        }
+      },
+      {
+        "tool": "review",
+        "material_from_context": "film",
+        "inputs_override": {
+          "stage": "whitebox",
+          "operation": "vol-harness"
+        }
+      },
+      {
+        "tool": "vlm-call",
+        "skills": [
+          "cinematic-preview-review"
+        ],
+        "inputs_override": {
+          "user_input": "Review the complete whitebox at original speed. Use only what the audience can see in the supplied video. Return the required JSON and ground your decision in timed observations.",
+          "videos": [
+            "whitebox_cuts.mp4"
+          ],
+          "output_path": "cinema_review.json",
+          "expected_json": {
+            "decision": "accept"
+          },
+          "artifact_only": true,
+          "temperature": 0,
+          "max_tokens": 6000
+        }
+      },
+      {
+        "tool": "blender",
+        "when": {
+          "all": [
+            "previs_initial_first_frame",
+            {
+              "not": "follow_tail_as_first_frame"
+            }
+          ]
+        },
+        "skills": [
+          "whitebox",
+          "image-generation-prompts"
+        ],
+        "inputs_override": {
+          "operation": "previs-initial-first-frame"
+        }
+      },
+      {
+        "tool": "blender",
+        "when": "h3_video_prompt",
+        "skills": [
+          "video-generation-prompts-minimax-h3"
+        ],
+        "inputs_override": {
+          "operation": "previs-finalize-prompt"
+        }
+      },
+      {
+        "tool": "blender",
+        "unless": "h3_video_prompt",
+        "inputs_override": {
+          "operation": "previs-finalize-prompt"
+        }
+      },
+      {
+        "tool": "blender",
+        "recovery_workflow": "video-recovery-flow",
+        "inputs_override": {
+          "operation": "video-gen-from-previs",
+          "independent_review_path": "cinema_review.json"
+        }
+      }
+    ]
+  },
+  "vol-pipeline": {
+    "steps": [
+      {
+        "tool": "vol",
+        "skills": [
+          "vol-language",
+          "script-continuity",
+          "narrative-planning"
+        ],
+        "inputs_override": {
+          "operation": "write-program"
+        }
+      },
+      {
+        "tool": "vol",
+        "inputs_override": {
+          "operation": "validate"
+        }
+      },
+      {
+        "tool": "vol",
+        "when": "reference_dir",
+        "inputs_override": {
+          "operation": "ground"
+        }
+      },
+      {
+        "tool": "vol",
+        "skills": [
+          "cinematic-shot-breakdown"
+        ],
+        "inputs_override": {
+          "operation": "photography"
+        }
+      }
+    ]
+  },
+  "whitebox-draft-flow": {
+    "steps": [
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "previs-plan"
+        }
+      },
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "camera_preview_turns": 8,
+          "operation": "previs-render"
+        }
+      },
+      {
+        "tool": "blender",
+        "recovery_workflow": "video-recovery-flow",
+        "inputs_override": {
+          "operation": "video-gen-from-previs"
+        }
+      }
+    ]
+  },
+  "whitebox-autonomous-flow": {
+    "steps": [
+      {
+        "tool": "vol",
+        "inputs_override": {
+          "prompt_mode": "whitebox",
+          "first_frame": null,
+          "first_frame_out": null,
+          "follow_from_video": null,
+          "follow_last_frame": null,
+          "operation": "rewrite"
+        }
+      },
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "duration": null,
+          "operation": "previs-plan"
+        }
+      },
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "camera_preview_turns": 8,
+          "duration": null,
+          "operation": "previs-render"
+        }
+      },
+      {
+        "tool": "vlm-call",
+        "skills": [
+          "cinematic-preview-review"
+        ],
+        "inputs_override": {
+          "user_input": "Review the complete whitebox at original speed using only the supplied video. Return the skill JSON with the additional field review_contract set to cinematic-preview-v1. Distinguish visible observations from inferred causes; use actual clip timestamps.",
+          "videos": [
+            "whitebox_cuts.mp4"
+          ],
+          "output_path": "autonomous_cinema_review.json",
+          "expected_json": {
+            "review_contract": "cinematic-preview-v1"
+          },
+          "artifact_only": true,
+          "temperature": 0,
+          "max_tokens": 6000
+        }
+      },
+      {
+        "tool": "blender",
+        "inputs_override": {
+          "independent_review_path": "autonomous_cinema_review.json",
+          "operation": "video-gen-from-previs"
+        },
+        "recovery_workflow": "video-recovery-flow"
+      }
+    ]
+  },
+  "director-learning-flow": {
+    "steps": [
+      {
+        "tool": "media",
+        "inputs_override": {
+          "operation": "reference-prepare"
+        }
+      },
+      {
+        "tool": "vlm-call",
+        "skills": [
+          "style-craft-skill"
+        ],
+        "inputs_override": {
+          "request_file": "learning_request.json",
+          "learning_contract": "# Reference learning output contract\n\nObserve the complete supplied reference. Write the guide, evidence instructions and Critic in English. Preserve a supplied original guide as a prefix; distinguish a supported correction from inherited knowledge.\n\nSelected sequences use 2–18 chronological nodes from one continuous source passage, as required by the existing evidence interface.\n\n## Output\n\nReturn one JSON object:\n\n- `reference_analysis`, `reference_screenplay`: observed mechanisms and source events.\n- `director_skill`: complete Markdown with YAML `name` equal to `style_name`, a description and `critic_dimensions: [director_style]`. Include the three exact Markdown section headings `## Visual Evidence`, `## Directing Dimensions`, and `## Critic`, and stable rule/evidence IDs. Do not add numbers, suffixes or synonyms to these headings; the interface validates their exact text. Preserve a supplied original guide as a prefix; clarify superseding conditions in the new knowledge.\n- `dimension_coverage`: one substantive row per supplied dimension with `dimension`, `finding`, `guide_location`, `limitations`. Explicitly identify unknowns.\n- `rules`: `id`, `priority` (`core` or `supporting`), `condition`, `visible_relation`, `stage`, `evidence_ids`, `verify`, `limits`. Each rule connects purpose, choice and observable result.\n- `input_coverage`: one row per board with `id`, `observed`, `visible_summary`.\n- `selected_style_frames`: `id` (`S1` etc.), `input_board_id`, `cell` (1-based), `frame` (0-based), `reason`, `information`, `usage_instruction`, `stage_uses`, `use_when`, `transfer`, `exclude`, `limits`.\n- `selected_sequences`: `id` (`B1` etc.), `interval_s`, chronological `nodes` (`input_board_id`, `cell`, `frame`), `reason`, `information`, `usage_instruction`, `narrative_role`, `stage_uses`, `use_when`, `transfer`, `exclude`, `limits`.\n\nStage names: `script`, `storyboard`, `scene`, `whitebox`, `first_frame`, `prompt`, `film`. A sequence board is staging/narrative evidence, not a first-frame style image. State what the images cannot establish. Do not infer exact equipment or optical settings without metadata. This task learns transferable directing knowledge, not a new film with a prescribed shot count.\n\n`stage_uses` must be a nonempty JSON object mapping applicable stage names to substantive usage instructions, for example `{\"storyboard\": \"Use the selected passage to plan when the action detail becomes readable.\", \"film\": \"Compare the completed passage with the selected source for that reveal.\"}`. Do not return an array of stage names. Each value must explain how that stage should use this specific evidence. The separate rule field `stage` remains an array of stage names.\n\nFor each selected sequence, `interval_s` is `[start_seconds, end_seconds]` in the original source, containing every selected node; it is not a sampling interval or duration. Copy each node's board ID, cell and frame exactly from the supplied roster.\n"
+        },
+        "inputs_from_context": {
+          "request_root": "director_root"
+        }
+      },
+      {
+        "tool": "artifact",
+        "inputs_override": {
+          "operation": "reference-package"
+        }
+      },
+      {
+        "tool": "review",
+        "skills": [
+          "style-craft-skill",
+          "director-source-review"
+        ],
+        "inputs_override": {
+          "operation": "source-guide"
+        }
+      },
+      {
+        "tool": "artifact",
+        "inputs_override": {
+          "operation": "reference-save"
+        }
+      }
+    ]
+  },
+  "director-binding-flow": {
+    "steps": [
+      {
+        "tool": "director",
+        "skills": [
+          "style-craft-skill"
+        ],
+        "inputs_override": {
+          "operation": "bind"
+        }
+      }
+    ]
+  },
+  "director-maintenance-flow": {
+    "steps": [
+      {
+        "tool": "director",
+        "skills": [
+          "style-craft-skill"
+        ],
+        "inputs_override": {
+          "operation": "maintain"
+        }
+      }
+    ]
+  },
+  "film-production-flow": {
+    "steps": [
+      {
+        "tool": "blender",
+        "when": "blender_previs",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "configure-continuity"
+        }
+      },
+      {
+        "tool": "director",
+        "when": "selected_styles",
+        "inputs_override": {
+          "operation": "load"
+        },
+        "publish_context": [
+          "style_reference_videos"
+        ]
+      },
+      {
+        "tool": "vol",
+        "inputs_override": {
+          "operation": "author"
+        }
+      },
+      {
+        "tool": "production",
+        "unless": {
+          "any": [
+            "skip_pipeline",
+            {
+              "eq": [
+                "stop_after",
+                "coding"
+              ]
+            },
+            {
+              "eq": [
+                "stop_after",
+                "elaborate"
+              ]
+            },
+            {
+              "eq": [
+                "stop_after",
+                "prompt"
+              ]
+            },
+            {
+              "eq": [
+                "stop_after",
+                "build"
+              ]
+            }
+          ]
+        },
+        "defer_if_skipped": true,
+        "inputs_override": {
+          "operation": "render"
+        }
+      }
+    ]
+  },
+  "reference-production-flow": {
+    "steps": [
+      {
+        "tool": "production",
+        "cache_result": false,
+        "inputs_override": {
+          "operation": "reference-learn"
+        }
+      },
+      {
+        "tool": "production",
+        "unless": {
+          "eq": [
+            "stop_after",
+            "style"
+          ]
+        },
+        "defer_if_skipped": true,
+        "inputs_override": {
+          "operation": "reference-produce"
+        }
+      },
+      {
+        "tool": "production",
+        "unless": {
+          "any": [
+            "requested_boundary",
+            "skip_llm"
+          ]
+        },
+        "defer_if_skipped": true,
+        "inputs_override": {
+          "operation": "reference-maintain"
+        }
+      }
+    ]
+  },
+  "film-render-flow": {
+    "steps": [
+      {
+        "tool": "blender",
+        "when": "blender_previs",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "configure-continuity"
+        }
+      },
+      {
+        "tool": "production",
+        "inputs_override": {
+          "operation": "bind-director"
+        }
+      },
+      {
+        "tool": "production",
+        "inputs_override": {
+          "operation": "adopt-identities"
+        }
+      },
+      {
+        "tool": "production",
+        "when": "stop_after_assets",
+        "inputs_override": {
+          "lane": "assets",
+          "operation": "render-lane"
+        }
+      },
+      {
+        "tool": "production",
+        "when": "whole_whitebox_preflight",
+        "unless": "stop_after_assets",
+        "inputs_override": {
+          "lane": "whitebox",
+          "operation": "render-lane"
+        }
+      },
+      {
+        "tool": "review",
+        "when": "whole_whitebox_preflight",
+        "unless": "stop_after_assets",
+        "material_from_context": "film",
+        "inputs_override": {
+          "operation": "previs-sequence-review"
+        }
+      },
+      {
+        "tool": "production",
+        "unless": {
+          "any": [
+            "stop_after_assets",
+            {
+              "all": [
+                "whole_whitebox_preflight",
+                "stop_after_whitebox"
+              ]
+            }
+          ]
+        },
+        "defer_if_skipped": true,
+        "inputs_override": {
+          "lane": "final",
+          "operation": "render-lane"
+        }
+      }
+    ]
+  },
+  "authoring-flow": {
+    "steps": [
+      {
+        "tool": "production",
+        "inputs_override": {
+          "operation": "coding"
+        }
+      },
+      {
+        "tool": "production",
+        "unless": {
+          "eq": [
+            "stop_after",
+            "coding"
+          ]
+        },
+        "defer_if_skipped": true,
+        "inputs_override": {
+          "operation": "build"
+        }
+      },
+      {
+        "tool": "production",
+        "unless": {
+          "any": [
+            {
+              "any": [
+                {
+                  "eq": [
+                    "stop_after",
+                    "coding"
+                  ]
+                },
+                {
+                  "eq": [
+                    "stop_after",
+                    "elaborate"
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "stop_after",
+                "build"
+              ]
+            }
+          ]
+        },
+        "defer_if_skipped": true,
+        "inputs_override": {
+          "operation": "prompts"
+        }
+      },
+      {
+        "tool": "production",
+        "when": {
+          "eq": [
+            "stop_after",
+            "prompt"
+          ]
+        },
+        "defer_if_skipped": true,
+        "inputs_override": {
+          "operation": "prompt-preview"
+        },
+        "unless": {
+          "eq": [
+            "stop_after",
+            "build"
+          ]
+        },
+        "skills": [
+          "cinematic-shot-breakdown",
+          "video-generation-prompts-minimax-h3"
+        ]
+      },
+      {
+        "tool": "production",
+        "unless": {
+          "any": [
+            {
+              "any": [
+                {
+                  "eq": [
+                    "stop_after",
+                    "coding"
+                  ]
+                },
+                {
+                  "eq": [
+                    "stop_after",
+                    "elaborate"
+                  ]
+                },
+                {
+                  "eq": [
+                    "stop_after",
+                    "prompt"
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "stop_after",
+                "build"
+              ]
+            }
+          ]
+        },
+        "defer_if_skipped": true,
+        "inputs_override": {
+          "operation": "plan"
+        }
+      }
+    ]
+  }
+}

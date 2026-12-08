@@ -1,0 +1,37 @@
+{
+  "whitebox-refinement-flow": {
+    "render": [
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "previs-render"
+        }
+      }
+    ],
+    "review": [
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "previs-inspect"
+        }
+      }
+    ],
+    "repair": [
+      {
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "operation": "previs-plan"
+        }
+      }
+    ]
+  }
+}

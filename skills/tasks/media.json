@@ -1,0 +1,77 @@
+{
+  "director-prepare": {
+    "name": "director-prepare",
+    "description": "Decode reference timelines and save original-pixel evidence inputs.",
+    "inputs": "director_root and source/context fields; director-maintain accepts maintenance_request.",
+    "outputs": "Source-bound artifacts or native review result.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "media",
+    "operation": "reference-prepare"
+  },
+  "concat": {
+    "name": "concat",
+    "description": "Assemble finalized Film clips in declared order with consistent delivery geometry, preserving native source media and timing evidence.",
+    "inputs": "film; out_dir/final_path; resolution; fps; selected Shot video artifacts.",
+    "outputs": "Final local assembled video Path.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "media",
+    "operation": "concat"
+  },
+  "world-state-record": {
+    "name": "world-state-record",
+    "description": "Record the finalized Shot video world state, entity end poses and scene continuity after candidate selection. Review knowledge is supplied by the workflow.",
+    "inputs": "film; shot_id; skill_text; vlm_model; optional location_references; ctx.film_state.",
+    "outputs": "dict(shot_id, recorded) and updated world-state memory.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "memory",
+    "operation": "record"
+  },
+  "list-dir": {
+    "name": "list-dir",
+    "description": "List real file paths under an explicit directory, with optional pattern and recursive traversal.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "media",
+    "operation": "list-dir"
+  },
+  "extract-frames": {
+    "name": "extract-frames",
+    "description": "Extract requested stills from a video and return their exact paths. Stills supplement full-video evidence and cannot prove uninterrupted motion.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "media",
+    "operation": "extract-frames"
+  },
+  "world-state-retrieve": {
+    "name": "world-state-retrieve",
+    "description": "Retrieve relevant scene state and prior-shot keyframes.",
+    "material_key": "film",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "tool": "memory",
+    "operation": "retrieve"
+  }
+}

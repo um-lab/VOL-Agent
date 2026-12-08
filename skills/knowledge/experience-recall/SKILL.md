@@ -1,0 +1,7 @@
+# Experience recall
+
+Select at most ONE recorded lesson for the current priority problem. Compare the visible failure, necessary conditions, model/input restrictions and current prompt wording, not just topic keywords. The tool supplies indexed lessons with a verified `before` -> `after` change. Return ONLY `{"index": N}` for the zero-based index of an applicable lesson, or an empty response if none applies. Do not paraphrase, reverse or expand the stored change; the tool returns the selected lesson unchanged.
+
+Select a lesson only when the current prompt has the same relevant wording problem or a clearly equivalent expression, the intended correction matches the observed defect, and no boundary excludes it. An already-satisfied instruction is not grounds to add it again. If the current prompt already implements the recorded after-state, do not select that lesson merely because the visible failure persists. If deletion or replacement was effective, do not reinterpret it as stronger repetition, more prohibitions, or added detail. Do not exchange the recorded before and after roles.
+
+Return empty when the current wording or evidence is insufficient, when only broad labels such as continuity or naturalness match, or when the defect needs a source/first-frame/whitebox change. The selected lesson is evidence-backed guidance for one local prompt edit, not a guarantee, a full rewritten prompt, or authority to change story facts and successful choices.

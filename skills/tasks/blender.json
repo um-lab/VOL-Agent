@@ -1,0 +1,241 @@
+{
+  "entity-previs-build": {
+    "name": "entity-previs-build",
+    "description": "Build and version a reusable coarse Entity volume library from approved identity/state images. Observe actual proxy geometry before admission.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "material_key": "film",
+    "model_slot": [
+      "entity_previs_model",
+      "blender_llm_model"
+    ],
+    "default_model": "gpt-6.1-sol",
+    "system_prompt": {
+      "file": "skills/prompts/tools/entity_previs.txt"
+    },
+    "tool": "blender",
+    "operation": "entity-previs-build"
+  },
+  "scene-previs-build": {
+    "name": "scene-previs-build",
+    "description": "Build and cache reusable coarse location geometry from admitted scene imagery, without Shot cameras or animated characters.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "material_key": "film",
+    "model_slot": [
+      "scene_previs_model",
+      "blender_llm_model"
+    ],
+    "default_model": "gpt-6.1-sol",
+    "system_prompt": {
+      "file": "skills/prompts/tools/scene_previs.txt"
+    },
+    "tool": "blender",
+    "operation": "scene-previs-build"
+  },
+  "previs-plan": {
+    "name": "previs-plan",
+    "description": "Use the configured author model and mounted whitebox knowledge to write native Blender Python using shared Entity and Scene libraries and admitted photography.",
+    "inputs": "user_input; film; node_id; work_dir; duration; reference_image; references; entity_reference_bindings; world_state_context; blender_llm_model; skill_text.",
+    "outputs": "Authored native Blender program and saved source plan; original material forwarded.",
+    "model_slot": [
+      "blender_llm_model",
+      "planning_model"
+    ],
+    "default_model": "gpt-6.1-sol",
+    "system_prompt": {
+      "file": "skills/prompts/tools/previs_plan.txt"
+    },
+    "tool": "blender",
+    "operation": "previs-plan"
+  },
+  "previs-render": {
+    "name": "previs-render",
+    "description": "Execute the authored Blender program through observed MCP state, preserve source and state checkpoints and export the actual camera timeline.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "previs-render"
+  },
+  "previs-refine": {
+    "name": "previs-refine",
+    "description": "Review full rendered whitebox video and revise its native source within the persisted budget. Critical camera, action and continuity evidence must pass before finished generation.",
+    "inputs": "user_input; film; node_id; work_dir; model/blender_vlm_model; planning_model; skill_text; camera_preview_turns; persisted budgets; source references.",
+    "outputs": "Accepted whitebox video/selection, source revisions and raw review history; original material forwarded.",
+    "model_slot": [
+      "blender_vlm_model"
+    ],
+    "default_model": "gemini-3.7-flash",
+    "system_prompt": {
+      "file": "skills/prompts/tools/previs_refine.txt"
+    },
+    "tool": "blender",
+    "operation": "previs-refine"
+  },
+  "previs-initial-first-frame": {
+    "name": "previs-initial-first-frame",
+    "description": "Prepare and independently review the opening image from the actual accepted whitebox first frame when the persisted opt-in capability is enabled. Preserve source and paid-request bindings.",
+    "inputs": "user_input; film; node_id; work_dir; persisted previs_initial_first_frame=true; configured_video_model; first_frame_image_model; vlm_model; llm_model; skill_text.",
+    "outputs": "Approved source-bound opening image, author/editor evidence and original material.",
+    "model_slot": [
+      "vlm_model",
+      "llm_model"
+    ],
+    "default_model": "gpt-6.1-sol",
+    "system_prompt": {
+      "inline": ""
+    },
+    "requires_context": [
+      "previs_initial_first_frame"
+    ],
+    "tool": "blender",
+    "operation": "previs-initial-first-frame"
+  },
+  "previs-finalize-prompt": {
+    "name": "previs-finalize-prompt",
+    "description": "Finalize a video-generation prompt from the accepted whitebox, authored Takes and actual upload roster using the mounted model-specific prompt-writing knowledge.",
+    "inputs": "user_input; film; node_id; work_dir; model; mounted_skills; skill_text; exact admitted whitebox and upload roster.",
+    "outputs": "Final prompt text and saved final_video_prompt.txt.",
+    "model_slot": [
+      "llm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "previs-finalize-prompt"
+  },
+  "video-gen-from-previs": {
+    "name": "video-gen-from-previs",
+    "description": "Submit one accepted full-whitebox video with exact prompt and image references to one explicitly selected provider. Restore native pending jobs before new submission; save source-bound delivery records.",
+    "inputs": "user_input: finalized prompt; film; node_id; work_dir; out_path; first_frame_out; last_frame_out; model; duration; ratio; w/h; optional independent_review_path. When independent_review_path is supplied, it must identify an accepted independent full-video viewing response with its original VLM media receipt bound to the exact whitebox. A harness artifact is not such a response; omit the optional field when the selected workflow does not require this separate review.",
+    "outputs": "VideoDelivery plus immutable original source/request records; one configured provider per step.",
+    "model_slot": [
+      "model",
+      "video_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "video-gen-from-previs"
+  },
+  "previs-edit": {
+    "name": "previs-edit",
+    "description": "Interactively edit an existing Blender source using actual objects, camera trajectories and previews. Preserve the original; edited sources require independent review.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [
+      "blender_llm_model",
+      "planning_model"
+    ],
+    "default_model": "gpt-6.1-sol",
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "previs-edit"
+  },
+  "previs-real-first-frame": {
+    "name": "previs-real-first-frame",
+    "description": "Prepare and independently assess one finished appearance anchor only when an explicitly selected repair workflow has exhausted ordinary repairs and confirmed source-grounded material defects.",
+    "inputs": "user_input; film; node_id; work_dir; completed_prompt_rewrites; prompt_rewrite_limit; last_critic_report; first_frame_image_model; vlm_model.",
+    "outputs": "Reviewed material_fallback opening, frozen evidence and original prompt.",
+    "model_slot": [],
+    "default_model": "gpt-image-2",
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "previs-real-first-frame"
+  },
+  "video-resume": {
+    "name": "video-resume",
+    "description": "Read-only verification of native delivery, approved opening or pending visual-review checkpoints. Return their originally authored remaining table without reauthoring upstream content or resubmitting paid jobs.",
+    "inputs": "work_dir, original material and execution_remaining_steps; frozen native media and request records.",
+    "outputs": "Verified SavedExecution directive or unchanged material.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "video-resume"
+  },
+  "previs-source-measure": {
+    "name": "previs-source-measure",
+    "description": "Previs source measure with explicit evidence and source-bound inputs.",
+    "inputs": "Run-scoped media, source and evidence context; see the registered callable contract.",
+    "outputs": "Persisted evidence or an explicit result.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "previs-source-measure"
+  },
+  "previs-accept-first-frame": {
+    "name": "previs-accept-first-frame",
+    "description": "Record an explicit asset-bound human first-frame acceptance while preserving the native review and its original scores.",
+    "inputs": "Run-scoped first-frame source, native review/failure evidence and explicit operation inputs; see the callable contract.",
+    "outputs": "Preserved native evidence and an explicit source-bound operation result.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "requires_context": [
+      "authorization"
+    ],
+    "tool": "blender",
+    "operation": "previs-accept-first-frame"
+  },
+  "previs-inspect": {
+    "name": "previs-inspect",
+    "description": "Inspect one actual whitebox candidate with workflow-selected guidance.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "tool": "blender",
+    "operation": "previs-inspect"
+  },
+  "configure-continuity": {
+    "name": "configure-continuity",
+    "description": "Freeze opted-in continuity policy from workflow-selected knowledge.",
+    "model_slot": [],
+    "tool": "blender",
+    "operation": "configure-continuity"
+  },
+  "video-gen-takewise-from-previs": {
+    "name": "video-gen-takewise-from-previs",
+    "description": "Generate accepted whitebox Takes on explicitly declared request boundaries and assemble the original frame clock. Preserve task IDs, exact prompts, references and audio-seam evidence.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [
+      "model",
+      "video_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "video-gen-takewise-from-previs"
+  },
+  "previs-finalize-take-prompts": {
+    "name": "previs-finalize-take-prompts",
+    "description": "Write per-Take generation prompts from accepted source cuts when a takewise workflow explicitly selects this route. Validate every native request duration first.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [
+      "blender_vlm_model"
+    ],
+    "default_model": "gpt-6.1-sol",
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "blender",
+    "operation": "previs-finalize-take-prompts"
+  }
+}

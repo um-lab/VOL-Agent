@@ -1,0 +1,123 @@
+{
+  "vol-tool": {
+    "name": "vol-tool",
+    "description": "Write a Film from a script in the restricted VOL Python DSL. Load, validate and save program.py, returning the Film and source artifact. Mount language, continuity and narrative skills.",
+    "inputs": "user_input: script; out_dir; model; image_model; video_model; follow_video_model; default_duration; max_tokens; retries; skill_text.",
+    "outputs": "VolProgramResult with Film, program text and saved program.py.",
+    "model_slot": [
+      "llm_model"
+    ],
+    "system_prompt": {
+      "file": "skills/prompts/tools/vol_tool.txt"
+    },
+    "tool": "vol",
+    "operation": "write-program"
+  },
+  "vol-validate": {
+    "name": "vol-validate",
+    "description": "Normalize and mechanically validate the supplied Film object without calling a generation model.",
+    "inputs": "film: Film object.",
+    "outputs": "The same normalized and validated Film.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "vol",
+    "operation": "validate"
+  },
+  "vol-plan-tasks": {
+    "name": "vol-plan-tasks",
+    "description": "Compile a checked Film into static dependency-ordered production tasks with output slots and paths. Tool workflow selection remains a runtime planning operation.",
+    "inputs": "film, out_dir, video_resolution and fps.",
+    "outputs": "Local path to program.tasks.json; sets up plan_todo.json.",
+    "material_key": "film",
+    "model_slot": [],
+    "tool": "vol",
+    "operation": "plan"
+  },
+  "vol-elaborate": {
+    "name": "vol-elaborate",
+    "description": "Design continuous camera Takes and ordered narrative Beats with timing and performance details. Preserve story facts and admitted source evidence; return the updated Film.",
+    "inputs": "film; out_dir; model; max_tokens; mounted_skills; skill_text; optional feedback and review_round_dir.",
+    "outputs": "Film with admitted Take/Beat photography; saved program.elaborated.json and compilation.",
+    "material_key": "film",
+    "model_slot": [
+      "llm_model"
+    ],
+    "system_prompt": {
+      "file": "skills/prompts/tools/vol_elaborate.txt"
+    },
+    "tool": "vol",
+    "operation": "photography"
+  },
+  "vol-shot-prompts": {
+    "name": "vol-shot-prompts",
+    "description": "Write final Shot prompts from already admitted photography and reference bindings without redesigning the story.",
+    "inputs": "film, out_dir, optional model and mounted writing guidance.",
+    "outputs": "Film with final prompts and their saved text artifacts.",
+    "material_key": "film",
+    "model_slot": [
+      "prompt_model"
+    ],
+    "tool": "vol",
+    "operation": "prompts"
+  },
+  "prompt-rewrite": {
+    "name": "prompt-rewrite",
+    "description": "Write or revise text from the supplied material using mounted knowledge and exact reference context. Parameter differences must be declared by the workflow.",
+    "inputs": "user_input; references; location_references; memory_references; world_state_context; model/vlm_model; prompt_mode; max_tokens; skill_text.",
+    "outputs": "Rewritten prompt text; any explicit result artifact.",
+    "model_slot": [
+      "llm_model"
+    ],
+    "system_prompt": {
+      "file": "skills/prompts/tools/prompt_rewrite.txt"
+    },
+    "tool": "vol",
+    "operation": "rewrite"
+  },
+  "ground-film": {
+    "name": "ground-film",
+    "description": "Observe supplied reference images, bind them to the Film entities and locations and fill grounded visual descriptions.",
+    "inputs": "film; reference_dir; out_dir; model/vlm_model; skill_text.",
+    "outputs": "Film with verified Entity/Scene reference bindings.",
+    "material_key": "film",
+    "model_slot": [
+      "vlm_model",
+      "llm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "vol",
+    "operation": "ground"
+  },
+  "ground-reference": {
+    "name": "ground-reference",
+    "description": "Ground one text description against an explicit visual reference and return the prompt with its bound image.",
+    "inputs": "user_input; reference_image; model/vlm_model; skill_text.",
+    "outputs": "GroundResult(prompt, reference_image, appearance, grounded).",
+    "model_slot": [
+      "vlm_model",
+      "llm_model"
+    ],
+    "system_prompt": {
+      "file": "skills/prompts/tools/ground.txt"
+    },
+    "tool": "vol",
+    "operation": "ground-reference"
+  },
+  "vol-author": {
+    "name": "vol-author",
+    "description": "Author an executable film plan from the story and selected knowledge, without generating media.",
+    "inputs": "story/user_input; out_dir; configured model slots; max_tokens; selected_styles; stop_after.",
+    "outputs": "Checked Film, photography, prompts and persisted production task plan.",
+    "material_key": "user_input",
+    "model_slot": [
+      "llm_model"
+    ],
+    "tool": "vol",
+    "operation": "author"
+  }
+}

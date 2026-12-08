@@ -1,0 +1,57 @@
+{
+  "director-audit": {
+    "name": "director-audit",
+    "description": "Independently review the source-bound candidate with mounted audit skills.",
+    "inputs": "director_root and source/context fields; director-maintain accepts maintenance_request.",
+    "outputs": "Source-bound artifacts or native review result.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "review",
+    "operation": "source-guide"
+  },
+  "vol-harness": {
+    "name": "vol-harness",
+    "description": "Run independent stage-specific evidence checks on Film artifacts. The workflow selects the stage and supplies its review knowledge.",
+    "inputs": "film; work_dir/out_dir; stage: design or whitebox; review: optional design model review; output_path, user_input, input_text_paths, skill_text and model for review. Whitebox uses actual MP4, source plan/cuts and native full-video review receipts.",
+    "outputs": "Writes harness/<stage>.json, source hashes and raw review evidence; preserves current workflow material. Known blockers prevent acceptance. This artifact checks existing native review evidence; it is not an independent viewing verdict or a VLM media receipt and cannot be used as an independent_review_path.",
+    "material_key": "film",
+    "model_slot": [
+      "llm_model"
+    ],
+    "tool": "review",
+    "operation": "vol-harness"
+  },
+  "critic": {
+    "name": "critic",
+    "description": "Independently assess a real Shot video against its narrative, source references and mounted review skills. Save complete findings, issue attribution and candidate identity.",
+    "inputs": "film; shot_id; model/vlm_model; optional video_override, save; skill_text; actual source, timing and reference context.",
+    "outputs": "Persisted independent assessment dict with video identity, scores, actions and source-bound issues.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "review",
+    "operation": "critic"
+  },
+  "previs-sequence-review": {
+    "name": "previs-sequence-review",
+    "description": "Independently inspect the complete whitebox timeline and reference evidence before finished media. Incomplete evidence blocks admission and does not reset any Shot budget.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "material_key": "film",
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "review",
+    "operation": "previs-sequence-review"
+  }
+}

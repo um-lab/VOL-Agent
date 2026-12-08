@@ -1,0 +1,68 @@
+{
+  "director-learn": {
+    "name": "director-learn",
+    "description": "Run the selected director-learning workflow.",
+    "inputs": "director_root and source/context fields; director-maintain accepts maintenance_request.",
+    "outputs": "Source-bound artifacts or native review result.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "director",
+    "operation": "learn"
+  },
+  "director-bind": {
+    "name": "director-bind",
+    "description": "Bind published source rules and evidence to actual production nodes.",
+    "inputs": "director_root and source/context fields; director-maintain accepts maintenance_request.",
+    "outputs": "Source-bound artifacts or native review result.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "director",
+    "operation": "bind"
+  },
+  "director-maintain": {
+    "name": "director-maintain",
+    "description": "Review the finished film and maintain its source-grounded director guides.",
+    "inputs": "director_root and source/context fields; director-maintain accepts maintenance_request.",
+    "outputs": "Source-bound artifacts or native review result.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "director",
+    "operation": "maintain"
+  },
+  "director-publish": {
+    "name": "director-publish",
+    "description": "Publish a validated director guide with portable visual evidence and usage instructions.",
+    "inputs": "user_input + knowledge_package for publish; director_root + selected_styles for load.",
+    "outputs": "Registered guide resources or verified original reference video paths.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "director",
+    "operation": "publish"
+  },
+  "director-load": {
+    "name": "director-load",
+    "description": "Load and freeze selected registered visual knowledge before production authoring.",
+    "inputs": "user_input + knowledge_package for publish; director_root + selected_styles for load.",
+    "outputs": "Registered guide resources or verified original reference video paths.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "director",
+    "operation": "load"
+  }
+}

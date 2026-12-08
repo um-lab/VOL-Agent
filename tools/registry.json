@@ -1,0 +1,168 @@
+{
+  "version": 8,
+  "comment": "Public capability ports only. Skills configure tasks and sequences; native operation routes implement IO, evidence and state mechanisms. Historical task names are compatibility inputs, never separate planner tools.",
+  "tools": [
+    {
+      "name": "vol",
+      "description": "Author, validate, ground and elaborate VOL programs.",
+      "inputs": "operation: author; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "author"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "review",
+      "description": "Assemble and validate review evidence and results.",
+      "inputs": "operation: vol-harness, critic, previs-sequence-review, source-guide; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "vol-harness",
+        "critic",
+        "previs-sequence-review",
+        "source-guide"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "image-gen",
+      "description": "Submit or resume image generation with explicit references.",
+      "inputs": "operation: call; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "call"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "video-gen",
+      "description": "Submit or resume video generation with explicit references.",
+      "inputs": "operation: call; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "call"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "media",
+      "description": "Inspect, extract and handle media/files.",
+      "inputs": "operation: concat, world-state-record, list-dir, extract-frames, reference-prepare; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "concat",
+        "world-state-record",
+        "list-dir",
+        "extract-frames",
+        "reference-prepare"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "artifact",
+      "description": "Read, write and list persisted artifacts.",
+      "inputs": "operation: put, get, list, reference-package, reference-save, register-director; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "put",
+        "get",
+        "list",
+        "reference-package",
+        "reference-save",
+        "register-director"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "llm-call",
+      "description": "Call a text model using skill-provided system_prompt and output schema.",
+      "inputs": "operation: call; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "call"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "vlm-call",
+      "description": "Observe original visual media using skill-provided instructions and output schema.",
+      "inputs": "operation: call; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "call"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "memory",
+      "description": "Retrieve and record world state, continuity frames and verified experience.",
+      "inputs": "Operation and run-scoped media/state; guidance is selected by the workflow.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "retrieve",
+        "record",
+        "experience-retrieve",
+        "experience-record"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "director",
+      "description": "Learn, bind and publish reference-grounded director knowledge.",
+      "inputs": "operation: learn, maintain; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "learn",
+        "maintain"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "blender",
+      "description": "Build, render, revise and recover Blender previs and source-bound generation.",
+      "inputs": "operation: entity-previs-build, scene-previs-build, previs-plan, previs-render, previs-refine, previs-initial-first-frame, previs-finalize-prompt, video-gen-from-previs, previs-edit, previs-real-first-frame, video-resume, previs-source-measure, previs-accept-first-frame; inputs and model instructions are declared by the selected skill. Supports per-take prompt writing and video generation.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "entity-previs-build",
+        "scene-previs-build",
+        "previs-plan",
+        "previs-render",
+        "previs-refine",
+        "previs-initial-first-frame",
+        "previs-finalize-prompt",
+        "video-gen-from-previs",
+        "previs-edit",
+        "previs-real-first-frame",
+        "video-resume",
+        "previs-source-measure",
+        "previs-accept-first-frame",
+        "previs-finalize-take-prompts",
+        "video-gen-takewise-from-previs"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "production",
+      "description": "Execute a declared film lifecycle operation.",
+      "inputs": "operation: coding, build, elaborate, prompts, prompt-preview, plan, render, reference-learn, reference-produce, reference-maintain, bind-director, adopt-identities, render-lane; inputs and model instructions are declared by the selected skill.",
+      "outputs": "Operation-specific artifact or structured result.",
+      "operations": [
+        "coding",
+        "build",
+        "elaborate",
+        "prompts",
+        "prompt-preview",
+        "plan",
+        "render",
+        "reference-learn",
+        "reference-produce",
+        "reference-maintain",
+        "bind-director",
+        "adopt-identities",
+        "render-lane"
+      ],
+      "visibility": "public"
+    }
+  ]
+}

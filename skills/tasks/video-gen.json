@@ -1,0 +1,16 @@
+{
+  "video-gen": {
+    "name": "video-gen",
+    "description": "Generate one video on one explicitly selected model using its supported first-frame and reference inputs. Save media, actual prompt and first/last frames. Recovery belongs to the selected workflow.",
+    "inputs": "user_input; out_path; model; duration; ratio; resolution; w/h; first_frame_out; last_frame_out; follow_from_video; references; memory_references; location_references.",
+    "outputs": "VideoDelivery(video, last_frame) with original prompt and first/last images.",
+    "model_slot": [
+      "video_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "video-gen",
+    "operation": "call"
+  }
+}

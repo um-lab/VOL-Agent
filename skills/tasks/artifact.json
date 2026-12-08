@@ -1,0 +1,78 @@
+{
+  "style-author": {
+    "name": "style-author",
+    "description": "Write and register a complete director-knowledge Markdown document with valid name and description. Use the active task-private registry and preserve publication evidence.",
+    "inputs": "user_input: complete Markdown with name/description front matter; optional styles_dir, registry_path, resources.",
+    "outputs": "dict(written, name, path); publication stays inside the active skill project.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "artifact",
+    "operation": "register-director"
+  },
+  "director-assemble": {
+    "name": "director-assemble",
+    "description": "Validate authored rules and extract model-selected original source frames.",
+    "inputs": "director_root and source/context fields; director-maintain accepts maintenance_request.",
+    "outputs": "Source-bound artifacts or native review result.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "artifact",
+    "operation": "reference-package"
+  },
+  "director-save": {
+    "name": "director-save",
+    "description": "Validate and save an audited director knowledge package; return its complete guide.",
+    "inputs": "director_root and source/context fields; director-maintain accepts maintenance_request.",
+    "outputs": "Source-bound artifacts or native review result.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "artifact",
+    "operation": "reference-save"
+  },
+  "artifact-put": {
+    "name": "artifact-put",
+    "description": "Persist a named intermediate artifact within the current run scope.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "artifact",
+    "operation": "put"
+  },
+  "artifact-get": {
+    "name": "artifact-get",
+    "description": "Retrieve a named intermediate artifact from the current run scope.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "artifact",
+    "operation": "get"
+  },
+  "artifact-list": {
+    "name": "artifact-list",
+    "description": "List named intermediate artifacts and their declared roles within the current run.",
+    "inputs": "Explicit run context, material, model slot, reference bindings and output paths; see the tool implementation for required fields.",
+    "outputs": "A persisted artifact, Film, prompt, evidence report or VideoDelivery as declared by this capability.",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "artifact",
+    "operation": "list"
+  }
+}

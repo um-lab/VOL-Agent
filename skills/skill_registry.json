@@ -1,0 +1,336 @@
+{
+  "skills": [
+    {
+      "name": "script-expand-if-thin",
+      "description": "Expand a brief premise into a shootable script before orchestration.",
+      "body": "skills/workflows/script-expand-if-thin/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "coding-default-flow",
+      "description": "Declare scenes, shots and ordered story beats from the source script.",
+      "body": "skills/workflows/coding-default-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "narrative-planning",
+      "description": "Organize story events by cause, consequence and the order of reveals.",
+      "body": "skills/knowledge/narrative-planning/SKILL.md"
+    },
+    {
+      "name": "action-choreography",
+      "description": "Design readable movement, contact and physical consequences.",
+      "body": "skills/knowledge/action-choreography/SKILL.md"
+    },
+    {
+      "name": "script-continuity",
+      "description": "Preserve story facts, dialogue, spatial relationships and state across beats.",
+      "body": "skills/knowledge/script-continuity/SKILL.md"
+    },
+    {
+      "name": "build-default-flow",
+      "description": "Validate a film program and ground supplied images in its entities and scenes.",
+      "body": "skills/workflows/build-default-flow/SKILL.md",
+      "kind": "workflow",
+      "workflow_variant": "default"
+    },
+    {
+      "name": "elaborate-default-flow",
+      "description": "Design camera takes, blocking, timing and transitions for ordered story beats.",
+      "body": "skills/workflows/elaborate-flow/SKILL.md",
+      "kind": "workflow",
+      "workflow_variant": "default"
+    },
+    {
+      "name": "shot-prompt-default-flow",
+      "description": "Author final text generation prompts from checked shot designs.",
+      "body": "skills/workflows/shot-prompt-default-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "entity-whitebox-flow",
+      "description": "Build a reusable entity whitebox after the identity reference is ready.",
+      "body": "skills/workflows/entity-whitebox-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "scene-whitebox-flow",
+      "description": "Build a reusable location whitebox after the scene reference is ready.",
+      "body": "skills/workflows/scene-whitebox-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "whitebox-review-flow",
+      "description": "Review the completed whitebox sequence before video production.",
+      "body": "skills/workflows/whitebox-review-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "concat-flow",
+      "description": "Assemble accepted shot videos into the finished film.",
+      "body": "skills/workflows/concat-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "run-default-flow",
+      "description": "Plan production tasks in dependency order and assign their artifact paths.",
+      "body": "skills/workflows/run-default-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "entity-default-flow",
+      "description": "Create one identity reference for a character or prop with no declared appearance states.",
+      "body": "skills/workflows/entity-default-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "entity-state-reference",
+      "description": "Create ordered appearance references for one identity with declared states.",
+      "body": "skills/workflows/entity-state-reference/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "location-state-reference",
+      "description": "Create a new environmental state from an existing image of the same location.",
+      "body": "skills/workflows/location-state-reference/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "location-default-flow",
+      "description": "Create a single location reference using the configured image layout.",
+      "body": "skills/workflows/location-default-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "location-best-of-two-flow",
+      "description": "Generate and compare two location images when the author requests a choice.",
+      "body": "skills/workflows/location-best-of-two-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "video-r2v-flow",
+      "description": "Render video directly from the authored shot and its image or opening references.",
+      "body": "skills/workflows/video-r2v-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "video-previs-flow",
+      "description": "Plan, review and render a shot using a complete whitebox video reference.",
+      "body": "skills/workflows/video-previs-flow/SKILL.md",
+      "kind": "workflow",
+      "workflow_variant": "default"
+    },
+    {
+      "name": "vol-pipeline",
+      "description": "Prepare a checked Film with authored Beats and directed Takes.",
+      "body": "skills/workflows/vol-pipeline/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "image-generation-prompts",
+      "description": "Write image prompts for identity sheets, locations and shot openings.",
+      "body": "skills/knowledge/image-generation-prompts/SKILL.md"
+    },
+    {
+      "name": "video-generation-prompts-minimax-h3",
+      "description": "Write timed video prompts from authored takes and actual reference inputs.",
+      "body": "skills/knowledge/video-generation-prompts-minimax-h3/SKILL.md"
+    },
+    {
+      "name": "vol-language",
+      "description": "Declare film scenes, generation shots and ordered story beats in the film DSL.",
+      "body": "skills/knowledge/vol-language/SKILL.md"
+    },
+    {
+      "name": "vol-validate-rules",
+      "description": "Check film graph structure, reference resolution and rendering limits.",
+      "body": "skills/knowledge/vol-validate-rules/SKILL.md"
+    },
+    {
+      "name": "character-acting",
+      "description": "Write observable performance for character interaction, conflict and consequential choices.",
+      "body": "skills/knowledge/character-acting/SKILL.md"
+    },
+    {
+      "name": "cinematic-shot-breakdown",
+      "description": "Design framing, movement, cuts, lighting and timing around the scene’s story beats.",
+      "body": "skills/knowledge/cinematic-shot-breakdown/SKILL.md"
+    },
+    {
+      "name": "critic-base",
+      "description": "Score rendered shots against story intent, visual evidence and continuity.",
+      "body": "skills/knowledge/critic-base/SKILL.md",
+      "aliases": [
+        "critic-video-review"
+      ]
+    },
+    {
+      "name": "critic-review-flow",
+      "description": "Plan one review, evidence-based repair or finalization round for a rendered shot.",
+      "body": "skills/workflows/critic-review-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "memory-record",
+      "description": "Record camera-independent scene layout and entity end states from the finalized video.",
+      "body": "skills/knowledge/memory-record/SKILL.md"
+    },
+    {
+      "name": "memory-recall",
+      "description": "Reuse location layout and relevant prior states according to the authored transition.",
+      "body": "skills/knowledge/memory-recall/SKILL.md"
+    },
+    {
+      "name": "style-craft-skill",
+      "description": "Learn transferable directing methods from reference footage and refine them using finished-film evidence.",
+      "body": "skills/knowledge/style-craft-skill/SKILL.md",
+      "aliases": [
+        "director-reference-learning"
+      ]
+    },
+    {
+      "name": "experience-recall",
+      "description": "Locate one matching prompt problem and select its verified before-to-after edit without reversing or expanding it.",
+      "body": "skills/knowledge/experience-recall/SKILL.md"
+    },
+    {
+      "name": "experience-record",
+      "description": "Record a precise problem and conditions with the original verified prompt edit direction; omit unsupported lessons.",
+      "body": "skills/knowledge/experience-record/SKILL.md"
+    },
+    {
+      "name": "whitebox",
+      "description": "Build and review whitebox previews for motion, camera, light and continuity.",
+      "body": "skills/knowledge/whitebox/SKILL.md",
+      "aliases": [
+        "whitebox-blocking",
+        "blender-python-previs",
+        "whitebox-review",
+        "whitebox-first-frame",
+        "whitebox-film-rhythm",
+        "astra-scene-whitebox"
+      ]
+    },
+    {
+      "name": "whitebox-draft-flow",
+      "description": "Build an unreviewed whitebox candidate for an externally controlled review workflow.",
+      "body": "skills/workflows/whitebox-draft-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "cinematic-shot-review",
+      "description": "Review audience experience and feasibility before constructing a whitebox prototype.",
+      "body": "skills/knowledge/cinematic-shot-review/SKILL.md"
+    },
+    {
+      "name": "elaborate-quality-flow",
+      "description": "Design and review the actual compiled photography, stopping on a revision report.",
+      "body": "skills/workflows/elaborate-flow/SKILL.md",
+      "kind": "workflow",
+      "workflow_variant": "quality"
+    },
+    {
+      "name": "elaborate-director-flow",
+      "description": "Compare viewing strategies, elaborate the selected progression and review the compiled photography.",
+      "body": "skills/workflows/elaborate-flow/SKILL.md",
+      "kind": "workflow",
+      "workflow_variant": "director"
+    },
+    {
+      "name": "cinematic-preview-review",
+      "description": "Judge the cinematic experience of a complete whitebox at its original speed.",
+      "body": "skills/knowledge/cinematic-preview-review/SKILL.md"
+    },
+    {
+      "name": "video-cinema-previs-flow",
+      "description": "Conform the whitebox, then review the complete selected preview independently before final production.",
+      "body": "skills/workflows/video-previs-flow/SKILL.md",
+      "kind": "workflow",
+      "workflow_variant": "cinema"
+    },
+    {
+      "name": "production-review-planning",
+      "description": "Select the owning production tools from actual review evidence and plan a bounded repair.",
+      "body": "skills/knowledge/production-review-planning/SKILL.md"
+    },
+    {
+      "name": "elaborate-autonomous-flow",
+      "description": "Design photography and autonomously revise it from saved prototype-readiness reviews.",
+      "body": "skills/workflows/elaborate-flow/SKILL.md",
+      "kind": "workflow",
+      "workflow_variant": "autonomous"
+    },
+    {
+      "name": "whitebox-autonomous-flow",
+      "description": "Construct, review and repair complete whiteboxes using bounded skill-guided feedback.",
+      "body": "skills/workflows/whitebox-autonomous-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "build-gpt-grounding-flow",
+      "description": "Validate the Film and bind reference stills using the configured GPT authoring channel.",
+      "body": "skills/workflows/build-default-flow/SKILL.md",
+      "kind": "workflow",
+      "workflow_variant": "gpt-grounding"
+    },
+    {
+      "name": "director-source-review",
+      "description": "Independently audit a director guide against source pixels before publication.",
+      "body": "skills/knowledge/director-source-review/SKILL.md"
+    },
+    {
+      "name": "director-learning-flow",
+      "description": "Prepare, learn, audit and publish director knowledge through configurable tools.",
+      "body": "skills/workflows/director-learning-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "director-binding-flow",
+      "description": "Configure director binding tool execution.",
+      "body": "skills/workflows/director-binding-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "director-maintenance-flow",
+      "description": "Configure director maintenance tool execution.",
+      "body": "skills/workflows/director-maintenance-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "film-production-flow",
+      "description": "Complete single-film production lifecycle from a story: coding, build, photography, prompts, task compilation and rendering. Honor user-requested boundaries.",
+      "body": "skills/workflows/film-production-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "reference-production-flow",
+      "description": "Complete reference-video film workflow: learn references, produce a film with critic/regen, compare the full film to its references, and maintain private director knowledge.",
+      "body": "skills/workflows/reference-production-flow/SKILL.md",
+      "kind": "workflow"
+    },
+    {
+      "name": "film-render-flow",
+      "description": "Render an already checked Film: bind director evidence, adopt identities, execute the requested asset/whitebox/final lane and independently admit whole whitebox preflight when enabled.",
+      "kind": "workflow",
+      "body": "skills/workflows/film-render-flow/SKILL.md"
+    },
+    {
+      "name": "video-recovery-flow",
+      "description": "Recover a failed media generation from actual request evidence, preserve unknown paid outcomes, and choose only explicitly authorized provider/prompt alternatives.",
+      "kind": "workflow",
+      "body": "skills/workflows/video-recovery-flow/SKILL.md"
+    },
+    {
+      "name": "authoring-flow",
+      "description": "Author one checked and executable VOL film plan from the script and selected knowledge.",
+      "kind": "workflow",
+      "body": "skills/workflows/authoring-flow/SKILL.md"
+    },
+    {
+      "name": "whitebox-refinement-flow",
+      "description": "Render, inspect and repair whitebox candidates",
+      "kind": "workflow",
+      "body": "skills/workflows/whitebox-refinement-flow/SKILL.md"
+    }
+  ]
+}

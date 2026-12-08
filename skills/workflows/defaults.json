@@ -1,0 +1,34 @@
+{
+  "production": "film-production-flow",
+  "reference-production": "reference-production-flow",
+  "coding": "coding-default-flow",
+  "build": "build-default-flow",
+  "elaborate": "elaborate-default-flow",
+  "text": "vol-pipeline",
+  "prompt": "shot-prompt-default-flow",
+  "plan": "run-default-flow",
+  "director-learning": "director-learning-flow",
+  "director-binding": "director-binding-flow",
+  "director-maintenance": "director-maintenance-flow",
+  "whitebox-review": "whitebox-review-flow",
+  "entity": "entity-default-flow",
+  "scene": "location-default-flow",
+  "shot": [
+    {
+      "when": "blender_previs",
+      "workflow": "video-previs-flow"
+    },
+    {
+      "unless": "blender_previs",
+      "workflow": "video-r2v-flow"
+    }
+  ],
+  "concat": "concat-flow",
+  "render": "film-render-flow",
+  "authoring": "authoring-flow",
+  "critic": "critic-base",
+  "review": "critic-review-flow",
+  "entity-whitebox": "entity-whitebox-flow",
+  "scene-whitebox": "scene-whitebox-flow",
+  "whitebox-refinement": "whitebox-refinement-flow"
+}

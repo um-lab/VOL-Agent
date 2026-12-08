@@ -1,0 +1,164 @@
+{
+  "elaborate-autonomous-flow": {
+    "review_tool": "vol-harness",
+    "report_path": "director_review.json",
+    "accept": "ready",
+    "max_revisions": 4,
+    "planning_skill": "production-review-planning",
+    "seed_files": [
+      "program.py"
+    ],
+    "publish_files": [
+      "program.elaborated.json",
+      "program.compiled.json",
+      "program.compiled.md",
+      "program.storyboard.md",
+      "program.photography.md",
+      "shots",
+      "harness"
+    ],
+    "preserve": [
+      "program.py",
+      "program.elaborated.json",
+      "program.compiled.json",
+      "program.compiled.md",
+      "director_review.json",
+      "harness"
+    ],
+    "required_step_ids": [
+      "revise_design"
+    ],
+    "repair_steps": [
+      {
+        "id": "revise_design",
+        "tool": "vol",
+        "skills": [
+          "cinematic-shot-breakdown"
+        ],
+        "material_from_context": "film",
+        "inputs_from_context": {
+          "feedback": "review_feedback",
+          "out_dir": "review_round_dir"
+        },
+        "inputs_override": {
+          "operation": "photography"
+        }
+      }
+    ]
+  },
+  "whitebox-autonomous-flow": {
+    "review_tool": "vlm-call",
+    "report_path": "autonomous_cinema_review.json",
+    "accept": "accept",
+    "max_revisions": 3,
+    "planning_skill": "production-review-planning",
+    "preserve": [
+      "whitebox_cuts.mp4",
+      "whitebox.blend",
+      "previs_program.json",
+      "previs_plan.json",
+      "blender_observation.json",
+      "cuts.json",
+      "autonomous_cinema_review.json",
+      "autonomous_cinema_review.json.inputs.json"
+    ],
+    "required_step_ids": [
+      "render"
+    ],
+    "artifact_checks": [
+      {
+        "path": "blender_observation.json",
+        "empty_fields": [
+          "photography_issues"
+        ]
+      }
+    ],
+    "candidate_files": [
+      "whitebox_cuts.mp4"
+    ],
+    "repair_steps": [
+      {
+        "id": "revise_design",
+        "tool": "vol",
+        "skills": [
+          "cinematic-shot-breakdown"
+        ],
+        "material_from_context": "film",
+        "inputs_from_context": {
+          "feedback": "review_feedback",
+          "out_dir": "review_round_dir"
+        },
+        "when": "review_single_shot_film",
+        "inputs_override": {
+          "operation": "photography"
+        }
+      },
+      {
+        "id": "refresh_material",
+        "tool": "vol",
+        "inputs_override": {
+          "prompt_mode": "whitebox",
+          "first_frame": null,
+          "first_frame_out": null,
+          "follow_from_video": null,
+          "follow_last_frame": null,
+          "operation": "rewrite"
+        }
+      },
+      {
+        "id": "compile_coverage",
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "revision_patch": false,
+          "duration": null,
+          "operation": "previs-plan"
+        },
+        "inputs_from_context": {
+          "feedback": "review_feedback"
+        }
+      },
+      {
+        "id": "patch_source",
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "revision_patch": true,
+          "allow_coverage_replan": false,
+          "duration": null,
+          "operation": "previs-plan"
+        },
+        "inputs_from_context": {
+          "feedback": "review_feedback"
+        }
+      },
+      {
+        "id": "render",
+        "tool": "blender",
+        "skills": [
+          "whitebox"
+        ],
+        "inputs_override": {
+          "camera_preview_turns": 8,
+          "duration": null,
+          "operation": "previs-render"
+        }
+      }
+    ],
+    "publish_root_from_context": "review_run_dir",
+    "seed_files": [
+      "program.py"
+    ],
+    "publish_files": [
+      "program.elaborated.json",
+      "program.compiled.json",
+      "program.compiled.md",
+      "program.storyboard.md",
+      "shots"
+    ]
+  }
+}

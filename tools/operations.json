@@ -1,0 +1,315 @@
+{
+  "vol": {
+    "validate": {
+      "profile": "vol-validate",
+      "implementation": "tools.authoring.tool:_tool_vol_validate",
+      "internal": true
+    },
+    "plan": {
+      "profile": "vol-plan-tasks",
+      "implementation": "workflows.vol.build:plan_tasks",
+      "internal": true
+    },
+    "photography": {
+      "profile": "vol-elaborate",
+      "implementation": "tools.authoring.tool:_tool_vol_elaborate",
+      "internal": true
+    },
+    "prompts": {
+      "profile": "vol-shot-prompts",
+      "implementation": "tools.authoring.tool:_tool_vol_shot_prompts",
+      "internal": true
+    },
+    "rewrite": {
+      "profile": "prompt-rewrite",
+      "implementation": "tools.authoring.tool:_tool_prompt_rewrite",
+      "internal": true
+    },
+    "ground": {
+      "profile": "ground-film",
+      "implementation": "tools.authoring.tool:_tool_ground_film",
+      "internal": true
+    },
+    "ground-reference": {
+      "profile": "ground-reference",
+      "implementation": "tools.authoring.tool:_tool_ground_reference",
+      "internal": true
+    },
+    "write-program": {
+      "profile": "vol-tool",
+      "implementation": "tools.authoring.tool:_tool_vol",
+      "internal": true
+    },
+    "author": {
+      "profile": "vol-author",
+      "implementation": "tools.authoring.tool:author"
+    }
+  },
+  "review": {
+    "vol-harness": {
+      "profile": "vol-harness",
+      "implementation": "tools.review.tool:_tool_vol_harness"
+    },
+    "critic": {
+      "profile": "critic",
+      "implementation": "tools.review.tool:_tool_critic"
+    },
+    "previs-sequence-review": {
+      "profile": "previs-sequence-review",
+      "implementation": "tools.blender.continuity:_tool_sequence_review"
+    },
+    "source-guide": {
+      "profile": "director-audit",
+      "implementation": "tools.director.tool:audit"
+    }
+  },
+  "image-gen": {
+    "call": {
+      "profile": "image-gen",
+      "implementation": "tools.generation.tool:_tool_image_gen"
+    }
+  },
+  "video-gen": {
+    "call": {
+      "profile": "video-gen",
+      "implementation": "tools.generation.tool:_tool_video_gen"
+    }
+  },
+  "media": {
+    "concat": {
+      "profile": "concat",
+      "implementation": "tools.media.tool:_tool_concat"
+    },
+    "world-state-record": {
+      "profile": "world-state-record",
+      "implementation": "tools.memory.tool:_tool_world_state_record"
+    },
+    "list-dir": {
+      "profile": "list-dir",
+      "implementation": "tools.media.tool:_tool_list_dir"
+    },
+    "extract-frames": {
+      "profile": "extract-frames",
+      "implementation": "tools.media.tool:_tool_extract_frames"
+    },
+    "reference-prepare": {
+      "profile": "director-prepare",
+      "implementation": "tools.director.tool:prepare"
+    }
+  },
+  "artifact": {
+    "put": {
+      "profile": "artifact-put",
+      "implementation": "tools.artifact.tool:_tool_artifact_put"
+    },
+    "get": {
+      "profile": "artifact-get",
+      "implementation": "tools.artifact.tool:_tool_artifact_get"
+    },
+    "list": {
+      "profile": "artifact-list",
+      "implementation": "tools.artifact.tool:_tool_artifact_list"
+    },
+    "reference-package": {
+      "profile": "director-assemble",
+      "implementation": "tools.director.tool:assemble"
+    },
+    "reference-save": {
+      "profile": "director-save",
+      "implementation": "tools.director.tool:save"
+    },
+    "register-director": {
+      "profile": "style-author",
+      "implementation": "tools.director.knowledge:_tool_style_author"
+    }
+  },
+  "llm-call": {
+    "call": {
+      "profile": "llm-call",
+      "implementation": "tools.model_call.tool:_tool_llm_call"
+    }
+  },
+  "vlm-call": {
+    "call": {
+      "profile": "vlm-call",
+      "implementation": "tools.model_call.tool:_tool_vlm_call"
+    }
+  },
+  "experience": {
+    "retrieve": {
+      "profile": "experience-retrieve",
+      "implementation": "tools.memory.tool:_tool_experience_retrieve"
+    },
+    "record": {
+      "profile": "experience-record",
+      "implementation": "tools.memory.tool:_tool_experience_record"
+    }
+  },
+  "director": {
+    "learn": {
+      "profile": "director-learn",
+      "implementation": "tools.director.tool:learn"
+    },
+    "bind": {
+      "profile": "director-bind",
+      "implementation": "tools.director.tool:bind",
+      "internal": true
+    },
+    "maintain": {
+      "profile": "director-maintain",
+      "implementation": "tools.director.tool:maintain"
+    },
+    "publish": {
+      "profile": "director-publish",
+      "implementation": "tools.director.knowledge:publish",
+      "internal": true
+    },
+    "load": {
+      "profile": "director-load",
+      "implementation": "tools.director.knowledge:load_resources",
+      "internal": true
+    }
+  },
+  "blender": {
+    "entity-previs-build": {
+      "profile": "entity-previs-build",
+      "implementation": "tools.blender.tool:_tool_entity_previs_build"
+    },
+    "scene-previs-build": {
+      "profile": "scene-previs-build",
+      "implementation": "tools.blender.tool:_tool_scene_previs_build"
+    },
+    "previs-plan": {
+      "profile": "previs-plan",
+      "implementation": "tools.blender.tool:_tool_previs_plan"
+    },
+    "previs-render": {
+      "profile": "previs-render",
+      "implementation": "tools.blender.review:_tool_previs_render"
+    },
+    "previs-refine": {
+      "profile": "previs-refine",
+      "implementation": "tools.blender.review:_tool_previs_refine"
+    },
+    "previs-initial-first-frame": {
+      "profile": "previs-initial-first-frame",
+      "implementation": "tools.blender.first_frame:prepare_initial_first_frame"
+    },
+    "previs-finalize-prompt": {
+      "profile": "previs-finalize-prompt",
+      "implementation": "tools.blender.prompts:_tool_previs_finalize_prompt"
+    },
+    "video-gen-from-previs": {
+      "profile": "video-gen-from-previs",
+      "implementation": "tools.generation.reference:_tool_video_gen_from_previs"
+    },
+    "previs-edit": {
+      "profile": "previs-edit",
+      "implementation": "tools.blender.tool:_tool_previs_edit"
+    },
+    "previs-real-first-frame": {
+      "profile": "previs-real-first-frame",
+      "implementation": "tools.blender.delivery:prepare_real_first_frame"
+    },
+    "video-resume": {
+      "profile": "video-resume",
+      "implementation": "tools.blender.resume:resume_video_workflow"
+    },
+    "previs-source-measure": {
+      "profile": "previs-source-measure",
+      "implementation": "tools.blender.tool:_tool_previs_source_measure"
+    },
+    "previs-accept-first-frame": {
+      "profile": "previs-accept-first-frame",
+      "implementation": "tools.blender.tool:_tool_accept_first_frame"
+    },
+    "previs-inspect": {
+      "profile": "previs-inspect",
+      "implementation": "tools.blender.review:_tool_previs_inspect"
+    },
+    "configure-continuity": {
+      "profile": "configure-continuity",
+      "implementation": "tools.blender.tool:configure_continuity"
+    },
+    "video-gen-takewise-from-previs": {
+      "profile": "video-gen-takewise-from-previs",
+      "implementation": "tools.generation.reference:_tool_video_gen_takewise_from_previs"
+    },
+    "previs-finalize-take-prompts": {
+      "profile": "previs-finalize-take-prompts",
+      "implementation": "tools.blender.prompts:_tool_previs_finalize_take_prompts"
+    }
+  },
+  "production": {
+    "coding": {
+      "profile": "film-coding",
+      "implementation": "workflows.vol.coding:coding"
+    },
+    "build": {
+      "profile": "film-build",
+      "implementation": "workflows.vol.build:build"
+    },
+    "elaborate": {
+      "profile": "film-elaborate",
+      "implementation": "workflows.vol.build:elaborate"
+    },
+    "prompts": {
+      "profile": "film-prompts",
+      "implementation": "workflows.vol.build:prompts"
+    },
+    "prompt-preview": {
+      "profile": "film-prompt-preview",
+      "implementation": "workflows.vol.build:prompt_preview"
+    },
+    "plan": {
+      "profile": "film-plan",
+      "implementation": "workflows.vol.build:plan"
+    },
+    "render": {
+      "profile": "film-render",
+      "implementation": "workflows.vol.run:render"
+    },
+    "reference-learn": {
+      "profile": "director-session-learn",
+      "implementation": "workflows.vol.reference:director_session_learn"
+    },
+    "reference-produce": {
+      "profile": "director-session-produce",
+      "implementation": "workflows.vol.reference:director_session_produce"
+    },
+    "reference-maintain": {
+      "profile": "director-session-maintain",
+      "implementation": "workflows.vol.reference:director_session_maintain"
+    },
+    "bind-director": {
+      "profile": "film-bind-director",
+      "implementation": "workflows.vol.run:bind_director"
+    },
+    "adopt-identities": {
+      "profile": "film-adopt-identities",
+      "implementation": "workflows.vol.run:adopt_identities"
+    },
+    "render-lane": {
+      "profile": "film-render-lane",
+      "implementation": "workflows.vol.run:render_lane"
+    }
+  },
+  "memory": {
+    "retrieve": {
+      "profile": "world-state-retrieve",
+      "implementation": "tools.memory.tool:_tool_world_state_retrieve"
+    },
+    "record": {
+      "profile": "world-state-record",
+      "implementation": "tools.memory.tool:_tool_world_state_record"
+    },
+    "experience-retrieve": {
+      "profile": "experience-retrieve",
+      "implementation": "tools.memory.tool:_tool_experience_retrieve"
+    },
+    "experience-record": {
+      "profile": "experience-record",
+      "implementation": "tools.memory.tool:_tool_experience_record"
+    }
+  }
+}

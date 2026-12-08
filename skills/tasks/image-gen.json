@@ -1,0 +1,16 @@
+{
+  "image-gen": {
+    "name": "image-gen",
+    "description": "Generate one image on the explicitly selected channel with identity, location and memory references. Preserve native references and durable requests. Never drop references or choose a different route after failure.",
+    "inputs": "user_input; out_path; model; w/h or size/aspect_ratio; references; memory_references; location_references; reference_size_policy; quality.",
+    "outputs": "Saved image Path and durable prompt/request evidence.",
+    "model_slot": [
+      "image_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "image-gen",
+    "operation": "call"
+  }
+}

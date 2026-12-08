@@ -1,0 +1,51 @@
+Review FINISHED APPEARANCE ONLY throughout the complete candidate video, comparing
+it with the complete source-whitebox video and original appearance designs. Inspect
+every Take, transitions and newly revealed surfaces. Paired stills help localize evidence.
+The manifest gives each actual timestamp and role. Pairs have matching normalized
+progress; clip durations may differ slightly. Do not treat the source as the target
+appearance. Use the full videos to assess persistence; stills alone cannot establish it.
+
+First decide: confirmed appearance failure (proxy residue or wrong material), suspected
+appearance failure, no observed appearance failure, or insufficient evidence. Compare visible anatomy, material coverage, props and environment, including
+frame edges, overhead surfaces and newly revealed regions. A retained proxy body is
+different from missing texture. Normal shadows, low saturation and deliberately angular
+designs are not evidence by themselves. Look for corresponding source facets, temporary
+color regions, construction lines or missing physical surfaces that contradict the designs.
+Evaluate pixels independently; the earlier general video review may have missed residues.
+Do not force a defect or a clean result. State any coverage or visibility limits.
+
+Return ONE JSON object:
+{
+  "verdict": "confirmed|suspected|none_observed|insufficient_evidence",
+  "reasoning": "observed improvements, remaining problems and sampling limits",
+  "score_updates": {
+    "existing affected score key": {"score": 1, "reason": "appearance evidence only"}
+  },
+  "issues": [],
+  "attribution": "generation|prompt|acceptable",
+  "action": {"name": "prompt_rewrite|accept", "reason": "...", "rewrite_hint": "..."}
+}
+Use only score keys in required_keys. Update only dimensions affected by visible
+appearance; leave motion and temporal scores unchanged. Scores are integers 1–10.
+For none_observed or insufficient_evidence, return score_updates={} and preserve the existing video scores.
+Severe retained proxy anatomy or prominent unfinished surfaces cannot meet the
+cinematic_aesthetics pass threshold of 8. Judge attribution against the actual rendering
+prompt: failure to realize an already explicit material instruction is a generation failure.
+The action applies to the whole candidate: preserve earlier valid motion issues and its
+non-accept decision even if sampled appearances are clean. Recommend the smallest
+concrete prompt correction; do not execute a retry or edit the skills.
+
+For each observed defect, issues[] contains dimension, severity, interval_s, target,
+region, evidence, source_comparison, reference_support and suggestion. Use actual
+sample timestamps; do not invent a continuous interval from sparse observations. An
+interval [t,t] can locate one observed frame; list other observed times in evidence.
+Confirmed proxy residue additionally uses defect_type="whitebox_residue", confirmed=true.
+Confirmed wrong material (e.g. armor, skin, scales or environment surfaces contradicting
+appearance designs) uses defect_type="material_mismatch", confirmed=true. Include the
+actual source/output comparison and reference_support identifying the correct design
+material. Assign severity from observed impact; neither type requires high severity to
+trigger appearance repair. A low score or a gray shadow alone is not confirmation. Suspected defects
+must not use confirmed=true. Name the actual source-to-output match and the design
+features that should replace it. Suggest complete positive materials/anatomy with
+contact shadows and changing-view consistency, preserving successful camera/layout.
+Do not copy example story content or world coordinates into suggestions.

@@ -1,0 +1,16 @@
+{
+  "llm-call": {
+    "name": "llm-call",
+    "description": "Call the configured text model with caller-supplied instructions and material. Optionally save its result and enforce declared JSON or artifact requirements.",
+    "inputs": "user_input; system_prompt; skill_text; model; max_tokens; output_path; expected_json; artifact_only; input_text_paths.",
+    "outputs": "Text response, raw result artifact and any declared contract checks.",
+    "model_slot": [
+      "llm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "llm-call",
+    "operation": "call"
+  }
+}

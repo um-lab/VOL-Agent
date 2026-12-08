@@ -1,0 +1,91 @@
+[
+  {
+    "tools": [
+      "llm-call",
+      "vol-tool",
+      "vol-elaborate",
+      "prompt-rewrite",
+      "previs-plan",
+      "previs-refine",
+      "previs-initial-first-frame",
+      "previs-real-first-frame",
+      "previs-finalize-prompt",
+      "critic",
+      "previs-finalize-take-prompts"
+    ],
+    "from_context": "selected_styles",
+    "unless_skill_prefixes": [
+      "style-craft"
+    ]
+  },
+  {
+    "tools": [
+      "vol-elaborate"
+    ],
+    "skills": [
+      "cinematic-shot-breakdown"
+    ]
+  },
+  {
+    "tools": [
+      "prompt-rewrite"
+    ],
+    "skills": [
+      "cinematic-shot-breakdown"
+    ]
+  },
+  {
+    "tools": [
+      "previs-plan",
+      "previs-refine",
+      "entity-previs-build",
+      "scene-previs-build"
+    ],
+    "skills": [
+      "whitebox"
+    ]
+  },
+  {
+    "tools": [
+      "experience-retrieve"
+    ],
+    "skills": [
+      "experience-recall"
+    ]
+  },
+  {
+    "tools": [
+      "experience-record"
+    ],
+    "skills": [
+      "experience-record"
+    ]
+  },
+  {
+    "tools": [
+      "world-state-retrieve"
+    ],
+    "skills": [
+      "memory-recall"
+    ]
+  },
+  {
+    "tools": [
+      "world-state-record"
+    ],
+    "skills": [
+      "memory-record"
+    ]
+  },
+  {
+    "tools": [
+      "prompt-rewrite",
+      "previs-finalize-prompt",
+      "previs-finalize-take-prompts"
+    ],
+    "when": "h3_video_prompt",
+    "skills": [
+      "video-generation-prompts-minimax-h3"
+    ]
+  }
+]

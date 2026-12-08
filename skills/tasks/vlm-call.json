@@ -1,0 +1,36 @@
+{
+  "director-observe": {
+    "name": "director-observe",
+    "description": "Call the configured VLM using mounted learning skills and source evidence.",
+    "inputs": "director_root and source/context fields; director-maintain accepts maintenance_request.",
+    "outputs": "Source-bound artifacts or native review result.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "vlm-call",
+    "operation": "call",
+    "defaults": {
+      "request_file": "learning_request.json"
+    },
+    "input_bindings": {
+      "request_root": "director_root"
+    }
+  },
+  "vlm-call": {
+    "name": "vlm-call",
+    "description": "Call the configured visual model with explicit images or full video, preserving evidence roles and output records. Optionally enforce a declared response contract.",
+    "inputs": "user_input; images; videos; system_prompt; skill_text; model; provider; max_tokens; output_path; expected_json; artifact_only.",
+    "outputs": "Native visual response and source/media receipt.",
+    "model_slot": [
+      "vlm_model"
+    ],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "vlm-call",
+    "operation": "call"
+  }
+}

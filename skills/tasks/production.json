@@ -1,0 +1,171 @@
+{
+  "film-coding": {
+    "name": "film-coding",
+    "description": "Film coding as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "user_input",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "coding"
+  },
+  "film-build": {
+    "name": "film-build",
+    "description": "Film build as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "build"
+  },
+  "film-elaborate": {
+    "name": "film-elaborate",
+    "description": "Film elaborate as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "elaborate"
+  },
+  "film-prompts": {
+    "name": "film-prompts",
+    "description": "Film prompts as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "prompts"
+  },
+  "film-prompt-preview": {
+    "name": "film-prompt-preview",
+    "description": "Film prompt preview as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "prompt-preview"
+  },
+  "film-plan": {
+    "name": "film-plan",
+    "description": "Film plan as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "plan"
+  },
+  "film-render": {
+    "name": "film-render",
+    "description": "Film render as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "render"
+  },
+  "director-session-learn": {
+    "name": "director-session-learn",
+    "description": "Director session learn as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "user_input",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "reference-learn"
+  },
+  "director-session-produce": {
+    "name": "director-session-produce",
+    "description": "Director session produce as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "user_input",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "reference-produce"
+  },
+  "director-session-maintain": {
+    "name": "director-session-maintain",
+    "description": "Director session maintain as one resumable capability; workflow skills determine stage order.",
+    "inputs": "Production context and previous Film; session operations receive production_options and director_root.",
+    "outputs": "Film or frozen session state.",
+    "material_key": "user_input",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "reference-maintain"
+  },
+  "film-bind-director": {
+    "name": "film-bind-director",
+    "description": "Film bind director. One resumable Film capability; workflow skills select order and render lane.",
+    "inputs": "Previous Film and run context. film-render-lane requires lane=assets|whitebox|final.",
+    "outputs": "Film or deferred user boundary.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "bind-director"
+  },
+  "film-adopt-identities": {
+    "name": "film-adopt-identities",
+    "description": "Film adopt identities. One resumable Film capability; workflow skills select order and render lane.",
+    "inputs": "Previous Film and run context. film-render-lane requires lane=assets|whitebox|final.",
+    "outputs": "Film or deferred user boundary.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "adopt-identities"
+  },
+  "film-render-lane": {
+    "name": "film-render-lane",
+    "description": "Film render lane. One resumable Film capability; workflow skills select order and render lane.",
+    "inputs": "Previous Film and run context. film-render-lane requires lane=assets|whitebox|final.",
+    "outputs": "Film or deferred user boundary.",
+    "material_key": "film",
+    "model_slot": [],
+    "system_prompt": {
+      "inline": ""
+    },
+    "tool": "production",
+    "operation": "render-lane"
+  }
+}
